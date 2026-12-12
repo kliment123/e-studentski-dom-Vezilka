@@ -1,0 +1,1679 @@
+<!DOCTYPE html>
+<html lang="mk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Е-Студентски Дом | МОН 2026/2027 &amp; VEZILKA AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <style>
+    body { font-family: 'Inter', system-ui, -apple-system, sans-serif; }
+    .fade-in { animation: fadeIn 0.25s ease-out; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .stamp-rotate { transform: rotate(-6deg); }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 min-h-screen flex flex-col">
+
+  <!-- Header -->
+  <header class="bg-[#0f294a] text-white shadow-md sticky top-0 z-30">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <button type="button" id="nav-home-logo" class="flex items-center gap-3 text-left focus:outline-none group">
+        <div class="w-10 h-10 rounded-xl bg-white/10 border border-white/20 flex items-center justify-center group-hover:bg-white/20 transition">
+          <i data-lucide="building-2" class="w-5 h-5 text-amber-300"></i>
+        </div>
+        <div>
+          <div class="font-bold text-base sm:text-lg leading-tight tracking-tight">Е-Студентски Дом</div>
+          <div class="text-xs text-slate-300">МОН Конкурс 2026/2027 • VEZILKA AI</div>
+        </div>
+      </button>
+
+      <nav class="flex items-center gap-1.5 sm:gap-2">
+        <button type="button" data-nav="home" class="nav-btn px-3 py-1.5 rounded-lg text-sm font-medium transition bg-white/15 text-white">
+          Почетна
+        </button>
+        <button type="button" data-nav="chatbot" class="nav-btn px-3 py-1.5 rounded-lg text-sm font-medium transition text-slate-200 hover:bg-white/10">
+          Chatbot
+        </button>
+        <button type="button" data-nav="vseluvanje" class="nav-btn px-3 py-1.5 rounded-lg text-sm font-medium transition text-slate-200 hover:bg-white/10">
+          Вселување
+        </button>
+        <button type="button" data-nav="admin" class="nav-btn px-3 py-1.5 rounded-lg text-sm font-medium transition text-slate-200 hover:bg-white/10">
+          Админ панел
+        </button>
+        <button type="button" id="btn-open-models" class="ml-1 px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-amber-400/20 text-amber-200 border border-amber-300/30 hover:bg-amber-400/30 transition flex items-center gap-1.5">
+          <i data-lucide="cpu" class="w-3.5 h-3.5"></i>
+          <span class="hidden sm:inline">VEZILKA Модели</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 py-6 sm:py-8">
+
+    <!-- VIEW: HOME -->
+    <section id="view-home" class="fade-in space-y-8">
+      <div class="bg-gradient-to-br from-[#0f294a] via-[#163a66] to-[#1e497d] rounded-2xl p-6 sm:p-10 text-white shadow-lg relative overflow-hidden">
+        <div class="relative z-10 max-w-3xl space-y-3">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-white/15 text-amber-200 border border-white/15">
+            <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+            Дигитална платформа за студентски стандард
+          </span>
+          <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight leading-tight">
+            Добредојдовте во системот за вселување во студентски дом
+          </h1>
+          <p class="text-slate-200 text-sm sm:text-base leading-relaxed">
+            Изберете дали сакате да поставите прашање на нашиот AI асистент за конкурсот на МОН 2026/2027 и потребните документи, или директно да го започнете процесот на дигитално вселување, онлајн плаќање и избор на цимер.
+          </p>
+        </div>
+      </div>
+
+      <!-- Two Primary Entry Options -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- Option 1: Chatbot -->
+        <button type="button" id="card-choose-chatbot" class="text-left group bg-white rounded-2xl p-6 sm:p-8 border-2 border-slate-200 hover:border-[#0f294a] shadow-sm hover:shadow-xl transition-all flex flex-col justify-between gap-6">
+          <div class="space-y-4">
+            <div class="flex items-center justify-between">
+              <div class="w-14 h-14 rounded-2xl bg-blue-50 text-[#0f294a] flex items-center justify-center group-hover:scale-105 transition">
+                <i data-lucide="bot" class="w-7 h-7"></i>
+              </div>
+              <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-blue-50 text-blue-700">Qwen4 35B A3B • Whisper • OmniVoice</span>
+            </div>
+            <div>
+              <h2 class="text-xl sm:text-2xl font-bold text-slate-900 group-hover:text-[#0f294a] transition">1. Chatbot Асистент</h2>
+              <p class="text-slate-600 text-sm sm:text-base mt-2 leading-relaxed">
+                Добијте инстант одговори за потребните документи, 3-те уплатници (Образец ПП50), цените за Тип 1 и Тип 2 домови, роковите и правилата на МОН.
+              </p>
+            </div>
+          </div>
+          <div class="flex items-center gap-2 text-sm font-semibold text-[#0f294a]">
+            <span>Отвори Chatbot</span>
+            <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-1 transition"></i>
+          </div>
+        </button>
+
+        <!-- Option 2: Vseluvanje -->
+        <button type="button" id="card-choose-vseluvanje" class="text-left group bg-white rounded-2xl p-6 sm:p-8 border-2 border-slate-200 hover:border-emerald-600 shadow-sm hover:shadow-xl transition-all flex flex-col justify-between gap-6">
+          <div class="space-y-4">
+            <div class="flex items-center justify-between">
+              <div class="w-14 h-14 rounded-2xl bg-emerald-50 text-emerald-700 flex items-center justify-center group-hover:scale-105 transition">
+                <i data-lucide="key-round" class="w-7 h-7"></i>
+              </div>
+              <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700">dots.mocr • GLiNER • Qwen3 Emb</span>
+            </div>
+            <div>
+              <h2 class="text-xl sm:text-2xl font-bold text-slate-900 group-hover:text-emerald-700 transition">2. Вселување во Дом</h2>
+              <p class="text-slate-600 text-sm sm:text-base mt-2 leading-relaxed">
+                Внесете го вашиот МОН ID, платете ги уплатниците онлајн, верификувајте ги документите со AI за електронска заверка и пронајдете или поврзете цимер.
+              </p>
+            </div>
+          </div>
+          <div class="flex items-center gap-2 text-sm font-semibold text-emerald-700">
+            <span>Започни вселување</span>
+            <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-1 transition"></i>
+          </div>
+        </button>
+      </div>
+
+      <!-- Quick MON 2026/2027 Info Strip -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <h3 class="font-bold text-slate-900 flex items-center gap-2">
+            <i data-lucide="info" class="w-4 h-4 text-[#0f294a]"></i>
+            Клучни податоци од Конкурсот на МОН (2026/2027)
+          </h3>
+          <span class="text-xs text-slate-500">Вкупно 3.498 легла во 9 домови</span>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-sm">
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80">
+            <div class="font-semibold text-slate-900">Тип 1 (Енергетски ефикасен)</div>
+            <div class="text-slate-600 mt-1">Месечно за студент: <span class="font-bold text-slate-900">6.600 ден.</span> (МОН субвенција 4.400 ден. од 11.000 ден.)</div>
+          </div>
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80">
+            <div class="font-semibold text-slate-900">Тип 2 и Приватни домови</div>
+            <div class="text-slate-600 mt-1">Месечно за студент: <span class="font-bold text-slate-900">3.410 ден.</span> (МОН субвенција 50% од 6.820 ден.)</div>
+          </div>
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80">
+            <div class="font-semibold text-slate-900">Рок за вселување</div>
+            <div class="text-slate-600 mt-1">Најдоцна <span class="font-bold text-slate-900">10 дена</span> од објавениот конечен список со лично присуство.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW: CHATBOT -->
+    <section id="view-chatbot" class="hidden fade-in max-w-4xl mx-auto">
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden flex flex-col h-[78vh] min-h-[540px]">
+        <!-- Chat Header -->
+        <div class="px-5 py-4 bg-slate-900 text-white flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded-xl bg-blue-500/20 border border-blue-400/30 flex items-center justify-center">
+              <i data-lucide="bot" class="w-5 h-5 text-blue-300"></i>
+            </div>
+            <div>
+              <div class="font-bold text-sm sm:text-base">МОН Студентски AI Асистент</div>
+              <div class="text-xs text-slate-300">Model: Qwen4 35B A3B (/chat/completions)</div>
+            </div>
+          </div>
+          <div class="flex items-center gap-2">
+            <button type="button" id="btn-tts-toggle" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-white/10 hover:bg-white/20 transition flex items-center gap-1.5" title="Читај одговори со OmniVoice">
+              <i data-lucide="volume-2" class="w-3.5 h-3.5"></i>
+              <span id="tts-label">OmniVoice: Искл.</span>
+            </button>
+            <button type="button" id="btn-go-vseluvanje-from-chat" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-600 hover:bg-emerald-500 transition">
+              Премини на Вселување →
+            </button>
+          </div>
+        </div>
+
+        <!-- Quick Questions -->
+        <div class="px-4 py-2.5 bg-slate-50 border-b border-slate-200 flex items-center gap-2 overflow-x-auto">
+          <span class="text-xs font-semibold text-slate-500 shrink-0">Брзи прашања:</span>
+          <button type="button" class="chat-chip shrink-0 text-xs px-3 py-1.5 rounded-full bg-white border border-slate-200 hover:border-[#0f294a] hover:text-[#0f294a] transition">Кои документи требаат при вселување?</button>
+          <button type="button" class="chat-chip shrink-0 text-xs px-3 py-1.5 rounded-full bg-white border border-slate-200 hover:border-[#0f294a] hover:text-[#0f294a] transition">Кои се 3-те уплатници ПП50?</button>
+          <button type="button" class="chat-chip shrink-0 text-xs px-3 py-1.5 rounded-full bg-white border border-slate-200 hover:border-[#0f294a] hover:text-[#0f294a] transition">Кои домови се во конкурсот 2026/2027?</button>
+          <button type="button" class="chat-chip shrink-0 text-xs px-3 py-1.5 rounded-full bg-white border border-slate-200 hover:border-[#0f294a] hover:text-[#0f294a] transition">Правила за цимер и пол?</button>
+          <button type="button" class="chat-chip shrink-0 text-xs px-3 py-1.5 rounded-full bg-white border border-slate-200 hover:border-[#0f294a] hover:text-[#0f294a] transition">Ослободување од станарина?</button>
+        </div>
+
+        <!-- Messages -->
+        <div id="chat-messages" class="flex-1 overflow-y-auto p-4 sm:p-6 space-y-4 bg-slate-50/50"></div>
+
+        <!-- Input -->
+        <form id="chat-form" class="p-3 sm:p-4 bg-white border-t border-slate-200 flex items-center gap-2">
+          <button type="button" id="btn-voice-input" class="p-2.5 rounded-xl border border-slate-200 text-slate-600 hover:bg-slate-100 hover:text-[#0f294a] transition" title="Гласовно прашање (Whisper / Moonshine)">
+            <i data-lucide="mic" class="w-5 h-5"></i>
+          </button>
+          <input id="chat-input" type="text" placeholder="Поставете прашање за документи, уплатници, домови или цимер..." class="flex-1 px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-[#0f294a]" />
+          <button type="submit" class="px-4 py-2.5 rounded-xl bg-[#0f294a] text-white text-sm font-semibold hover:bg-[#163a66] transition flex items-center gap-1.5">
+            <span>Испрати</span>
+            <i data-lucide="send" class="w-4 h-4"></i>
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- VIEW: VSELUVANJE -->
+    <section id="view-vseluvanje" class="hidden fade-in space-y-6">
+      <!-- Stepper -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm">
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3" id="stepper-container">
+          <button type="button" data-step="1" class="step-pill flex items-center gap-2.5 p-2.5 rounded-xl border text-left transition">
+            <span class="step-num w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold shrink-0">1</span>
+            <div class="min-w-0">
+              <div class="text-xs font-bold truncate">МОН ID</div>
+              <div class="text-[11px] text-slate-500 truncate">Профил и дом</div>
+            </div>
+          </button>
+          <button type="button" data-step="2" class="step-pill flex items-center gap-2.5 p-2.5 rounded-xl border text-left transition">
+            <span class="step-num w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold shrink-0">2</span>
+            <div class="min-w-0">
+              <div class="text-xs font-bold truncate">Плаќање</div>
+              <div class="text-[11px] text-slate-500 truncate">Онлајн ПП50</div>
+            </div>
+          </button>
+          <button type="button" data-step="3" class="step-pill flex items-center gap-2.5 p-2.5 rounded-xl border text-left transition">
+            <span class="step-num w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold shrink-0">3</span>
+            <div class="min-w-0">
+              <div class="text-xs font-bold truncate">Документи</div>
+              <div class="text-[11px] text-slate-500 truncate">AI проверка и печат</div>
+            </div>
+          </button>
+          <button type="button" data-step="4" class="step-pill flex items-center gap-2.5 p-2.5 rounded-xl border text-left transition">
+            <span class="step-num w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold shrink-0">4</span>
+            <div class="min-w-0">
+              <div class="text-xs font-bold truncate">Цимер</div>
+              <div class="text-[11px] text-slate-500 truncate">Поврзување / AI</div>
+            </div>
+          </button>
+        </div>
+      </div>
+
+      <!-- STEP 1: MON ID -->
+      <div id="step-1" class="step-panel space-y-6">
+        <div class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm space-y-5">
+          <div>
+            <h2 class="text-xl font-bold text-slate-900">Чекор 1: Внесете го вашиот МОН ID број</h2>
+            <p class="text-sm text-slate-600 mt-1">Рачно внесете го идентификацискиот број доделен од Министерството за образование и наука по објавувањето на конечните листи.</p>
+          </div>
+
+          <form id="mon-id-form" class="flex flex-col sm:flex-row gap-3">
+            <input id="mon-id-input" type="text" placeholder="Пр. MON-2026-1042" class="flex-1 px-4 py-3 rounded-xl border border-slate-300 text-sm font-mono uppercase focus:outline-none focus:ring-2 focus:ring-[#0f294a]" />
+            <button type="submit" class="px-6 py-3 rounded-xl bg-[#0f294a] text-white text-sm font-semibold hover:bg-[#163a66] transition flex items-center justify-center gap-2">
+              <i data-lucide="search" class="w-4 h-4"></i>
+              <span>Преземи профил</span>
+            </button>
+          </form>
+
+          <div class="space-y-2">
+            <div class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Демо МОН ID профили за брзо тестирање:</div>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" data-demo-id="MON-2026-1042" class="demo-id-btn text-xs px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 font-medium transition">MON-2026-1042 (Марко • Гоце Делчев)</button>
+              <button type="button" data-demo-id="MON-2026-2088" class="demo-id-btn text-xs px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 font-medium transition">MON-2026-2088 (Елена • Стив Наумов Тип 1)</button>
+              <button type="button" data-demo-id="MON-2026-3015" class="demo-id-btn text-xs px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 font-medium transition">MON-2026-3015 (Стефан • Ослободен)</button>
+              <button type="button" data-demo-id="MON-2026-4091" class="demo-id-btn text-xs px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 font-medium transition">MON-2026-4091 (Ана • Гоце Делчев)</button>
+            </div>
+          </div>
+          <div id="mon-id-error" class="hidden p-3.5 rounded-xl bg-red-50 border border-red-200 text-red-700 text-sm"></div>
+        </div>
+
+        <!-- Student Profile Result -->
+        <div id="student-profile-card" class="hidden grid grid-cols-1 lg:grid-cols-2 gap-6 fade-in">
+          <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-4">
+            <div class="flex items-center justify-between">
+              <h3 class="font-bold text-slate-900 flex items-center gap-2">
+                <i data-lucide="user-check" class="w-5 h-5 text-emerald-600"></i>
+                Профил на студентот
+              </h3>
+              <span id="prof-badge" class="text-xs font-semibold px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700">Примен</span>
+            </div>
+            <dl class="grid grid-cols-2 gap-3 text-sm">
+              <div class="p-3 rounded-xl bg-slate-50"><dt class="text-xs text-slate-500">Име и презиме</dt><dd id="prof-name" class="font-bold text-slate-900 mt-0.5"></dd></div>
+              <div class="p-3 rounded-xl bg-slate-50"><dt class="text-xs text-slate-500">Пол</dt><dd id="prof-gender" class="font-bold text-slate-900 mt-0.5"></dd></div>
+              <div class="p-3 rounded-xl bg-slate-50"><dt class="text-xs text-slate-500">ЕМБГ</dt><dd id="prof-embg" class="font-mono font-semibold text-slate-900 mt-0.5"></dd></div>
+              <div class="p-3 rounded-xl bg-slate-50"><dt class="text-xs text-slate-500">МОН ID</dt><dd id="prof-monid" class="font-mono font-semibold text-slate-900 mt-0.5"></dd></div>
+              <div class="p-3 rounded-xl bg-slate-50 col-span-2"><dt class="text-xs text-slate-500">Факултет и година</dt><dd id="prof-faculty" class="font-semibold text-slate-900 mt-0.5"></dd></div>
+              <div class="p-3 rounded-xl bg-slate-50 col-span-2"><dt class="text-xs text-slate-500">Категорија на прием</dt><dd id="prof-group" class="font-semibold text-slate-900 mt-0.5"></dd></div>
+            </dl>
+          </div>
+
+          <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm flex flex-col justify-between space-y-4">
+            <div class="space-y-4">
+              <div class="flex items-center justify-between">
+                <h3 class="font-bold text-slate-900 flex items-center gap-2">
+                  <i data-lucide="building" class="w-5 h-5 text-[#0f294a]"></i>
+                  Доделен студентски дом
+                </h3>
+                <span id="dorm-type-badge" class="text-xs font-semibold px-2.5 py-1 rounded-full bg-blue-50 text-blue-700"></span>
+              </div>
+              <dl class="grid grid-cols-2 gap-3 text-sm">
+                <div class="p-3 rounded-xl bg-slate-50 col-span-2"><dt class="text-xs text-slate-500">Назив на домот</dt><dd id="dorm-name" class="font-bold text-slate-900 mt-0.5"></dd></div>
+                <div class="p-3 rounded-xl bg-slate-50"><dt class="text-xs text-slate-500">Град</dt><dd id="dorm-city" class="font-semibold text-slate-900 mt-0.5"></dd></div>
+                <div class="p-3 rounded-xl bg-slate-50"><dt class="text-xs text-slate-500">Капацитет (МОН)</dt><dd id="dorm-beds" class="font-semibold text-slate-900 mt-0.5"></dd></div>
+                <div class="p-3 rounded-xl bg-slate-50 col-span-2"><dt class="text-xs text-slate-500">Жиро-сметка и приходна шифра</dt><dd id="dorm-giro" class="font-mono text-xs sm:text-sm font-semibold text-slate-900 mt-0.5"></dd></div>
+              </dl>
+            </div>
+            <button type="button" id="btn-to-step-2" class="w-full py-3 rounded-xl bg-emerald-600 text-white font-semibold text-sm hover:bg-emerald-700 transition flex items-center justify-center gap-2">
+              <span>Продолжи кон онлајн плаќање</span>
+              <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 2: ONLINE PAYMENT -->
+      <div id="step-2" class="step-panel hidden space-y-6">
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <div class="lg:col-span-2 bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-5">
+            <div>
+              <h2 class="text-xl font-bold text-slate-900">Чекор 2: Онлајн плаќање за документи и вселување (Образец ПП50)</h2>
+              <p class="text-sm text-slate-600 mt-1">По успешното плаќање, системот со вештачка интелигенција автоматски ги генерира и прикачува 3-те верификувани уплатници во вашиот профил.</p>
+            </div>
+
+            <div class="divide-y divide-slate-200 border border-slate-200 rounded-xl overflow-hidden">
+              <div class="p-4 flex items-center justify-between bg-slate-50">
+                <div>
+                  <div class="font-semibold text-sm text-slate-900">1. Уплата за документи и легитимација</div>
+                  <div class="text-xs text-slate-500">Еднократен надомест за изработка на легитимација и админ. трошоци</div>
+                </div>
+                <div id="pay-docs-amount" class="font-bold text-slate-900">500 ден.</div>
+              </div>
+              <div class="p-4 flex items-center justify-between bg-white">
+                <div>
+                  <div class="font-semibold text-sm text-slate-900">2. Станарина за првиот месец</div>
+                  <div id="pay-rent-desc" class="text-xs text-slate-500">Со субвенција од МОН според категоријата на домот</div>
+                </div>
+                <div id="pay-rent-amount" class="font-bold text-slate-900">3.410 ден.</div>
+              </div>
+              <div class="p-4 flex items-center justify-between bg-slate-50">
+                <div>
+                  <div class="font-semibold text-sm text-slate-900">3. Надомест за одржување и амортизација</div>
+                  <div class="text-xs text-slate-500">Еднократен годишен надомест</div>
+                </div>
+                <div id="pay-maint-amount" class="font-bold text-slate-900">1.200 ден.</div>
+              </div>
+              <div class="p-4 flex items-center justify-between bg-[#0f294a] text-white">
+                <div class="font-bold">Вкупно за плаќање</div>
+                <div id="pay-total-amount" class="text-lg font-extrabold">5.110 ден.</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-4">
+            <h3 class="font-bold text-slate-900 flex items-center gap-2">
+              <i data-lucide="credit-card" class="w-5 h-5 text-[#0f294a]"></i>
+              Картично плаќање
+            </h3>
+            <form id="payment-form" class="space-y-3">
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 mb-1">Број на картичка</label>
+                <input id="card-number" type="text" value="4532 •••• •••• 8841" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-mono" required />
+              </div>
+              <div class="grid grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-xs font-semibold text-slate-600 mb-1">Важи до</label>
+                  <input id="card-exp" type="text" value="09/28" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-mono" required />
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-slate-600 mb-1">CVV</label>
+                  <input id="card-cvv" type="password" value="342" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-mono" required />
+                </div>
+              </div>
+              <button type="submit" id="btn-pay-now" class="w-full py-3 rounded-xl bg-emerald-600 text-white font-semibold text-sm hover:bg-emerald-700 transition flex items-center justify-center gap-2">
+                <i data-lucide="lock" class="w-4 h-4"></i>
+                <span>Плати онлајн</span>
+              </button>
+            </form>
+            <div id="payment-success-box" class="hidden p-4 rounded-xl bg-emerald-50 border border-emerald-200 space-y-3">
+              <div class="flex items-center gap-2 text-emerald-800 font-bold text-sm">
+                <i data-lucide="check-circle-2" class="w-5 h-5"></i>
+                Плаќањето е успешно!
+              </div>
+              <p class="text-xs text-emerald-700">AI системот ги генерираше 3-те ПП50 уплатници и директно ги прикачи во вашиот пакет документи.</p>
+              <button type="button" id="btn-to-step-3" class="w-full py-2.5 rounded-xl bg-[#0f294a] text-white text-sm font-semibold hover:bg-[#163a66] transition">
+                Продолжи кон документи →
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 3: DOCUMENTS & AI VERIFICATION -->
+      <div id="step-3" class="step-panel hidden space-y-6">
+        <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-5">
+          <div class="flex flex-wrap items-start justify-between gap-4">
+            <div>
+              <h2 class="text-xl font-bold text-slate-900">Чекор 3: Комплетирање и проверка на документи</h2>
+              <p class="text-sm text-slate-600 mt-1">Прикачете ги потребните документи, кликнете <strong>Проверка</strong> за преглед на сè што е прикачено, штиклирајте дека се проверени и испратете ги до студентскиот дом.</p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" id="btn-demo-complete-docs" class="text-xs px-3 py-2 rounded-xl bg-emerald-50 text-emerald-700 border border-emerald-200 font-semibold hover:bg-emerald-100 transition">
+                Прикачи комплетен сет (Демо)
+              </button>
+              <button type="button" id="btn-demo-incomplete-docs" class="text-xs px-3 py-2 rounded-xl bg-amber-50 text-amber-800 border border-amber-200 font-semibold hover:bg-amber-100 transition">
+                Прикачи некомплетен сет (Демо)
+              </button>
+            </div>
+          </div>
+
+          <!-- UJP / register_firms Employer Verification (vezilka-ai/aj-hak-datasets-ujp-dzs) -->
+          <div class="p-4 rounded-xl bg-blue-50/70 border border-blue-200 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <div class="text-sm font-bold text-[#0f294a] flex items-center gap-2">
+                  <i data-lucide="landmark" class="w-4 h-4"></i>
+                  УЈП / Регистар на фирми (потврда за плата на родител)
+                </div>
+                <div class="text-xs text-slate-600">Податоци од множеството <span class="font-mono font-semibold">vezilka-ai/aj-hak-datasets-ujp-dzs (register_firms)</span></div>
+              </div>
+              <span class="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-white border border-blue-200 text-blue-800">УЈП Синхронизација</span>
+            </div>
+            <div class="flex flex-col sm:flex-row gap-2">
+              <select id="firm-select" class="flex-1 px-3 py-2 rounded-lg border border-slate-300 bg-white text-xs sm:text-sm">
+                <option value="">-- Изберете фирма работодавач од register_firms --</option>
+              </select>
+              <button type="button" id="btn-verify-firm" class="px-4 py-2 rounded-lg bg-[#0f294a] text-white text-xs sm:text-sm font-semibold hover:bg-[#163a66] transition shrink-0">
+                Поврзи со УЈП
+              </button>
+            </div>
+            <div id="firm-preview-box" class="hidden p-3 rounded-lg bg-white border border-blue-200 text-xs space-y-1"></div>
+          </div>
+
+          <!-- Document List -->
+          <div id="docs-checklist" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+
+          <!-- AI Run Button -->
+          <div class="flex flex-wrap items-center justify-between gap-4 pt-2 border-t border-slate-200">
+            <div class="text-xs text-slate-500">
+              Обрасците од домот (Договор за сместување, изјава за материјална одговорност и евидентен лист) се потпишуваат дигитално или на лице место по заверката.
+            </div>
+            <button type="button" id="btn-preview-docs" class="px-6 py-3 rounded-xl bg-[#0f294a] text-white font-semibold text-sm hover:bg-[#163a66] transition flex items-center gap-2">
+              <i data-lucide="clipboard-check" class="w-4 h-4"></i>
+              <span>Проверка</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Document Review & Applicant Confirmation Panel -->
+        <div id="docs-review-panel" class="hidden bg-white rounded-2xl border-2 border-[#0f294a]/30 p-6 shadow-sm space-y-4 fade-in">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-3">
+            <h3 class="font-bold text-lg text-slate-900 flex items-center gap-2">
+              <i data-lucide="file-search" class="w-5 h-5 text-[#0f294a]"></i>
+              Преглед на прикачени документи пред испраќање
+            </h3>
+            <span id="review-summary-badge" class="text-xs font-bold px-3 py-1 rounded-full"></span>
+          </div>
+          <div id="review-docs-list" class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm"></div>
+          <div class="pt-3 border-t border-slate-200 space-y-4">
+            <label class="flex items-start gap-3 p-3.5 rounded-xl bg-slate-50 border border-slate-200 cursor-pointer hover:bg-slate-100/70 transition">
+              <input type="checkbox" id="chk-applicant-verified" class="mt-0.5 w-4 h-4 rounded border-slate-300 text-[#0f294a]" />
+              <span class="text-sm text-slate-800 font-medium">Потврдувам дека ги проверив сите прикачени документи (и документите што ги прикачив и автоматски прикачените ПП50 уплатници) и дека се точни.</span>
+            </label>
+            <div class="flex flex-wrap items-center justify-end gap-3">
+              <button type="button" id="btn-submit-docs-to-dorm" disabled class="px-6 py-3 rounded-xl bg-emerald-600 text-white font-semibold text-sm hover:bg-emerald-700 disabled:opacity-45 disabled:cursor-not-allowed transition flex items-center gap-2">
+                <i data-lucide="send" class="w-4 h-4"></i>
+                <span>Испрати документи до домот</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Outcome 1: Complete -> Electronic Stamp -->
+        <div id="docs-outcome-complete" class="hidden bg-white rounded-2xl border-2 border-emerald-500 p-6 sm:p-8 shadow-md fade-in">
+          <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+            <div class="space-y-3 max-w-2xl">
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">
+                <i data-lucide="badge-check" class="w-4 h-4"></i>
+                Комплетни документи • Одобрено од службата на домот
+              </span>
+              <h3 class="text-2xl font-extrabold text-slate-900">Електронска заверка и Архивски број</h3>
+              <p class="text-sm text-slate-600">Вашите документи се успешно верификувани од AI и заверени од службата на студентскиот дом. Можете да преминете на избор на цимер.</p>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 text-sm">
+                <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+                  <div class="text-xs text-slate-500">Архивски број</div>
+                  <div id="archive-number" class="font-mono font-bold text-[#0f294a] mt-0.5"></div>
+                </div>
+                <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+                  <div class="text-xs text-slate-500">Датум и време на заверка</div>
+                  <div id="archive-date" class="font-semibold text-slate-900 mt-0.5"></div>
+                </div>
+              </div>
+              <div class="pt-2">
+                <button type="button" id="btn-to-step-4" class="px-6 py-3 rounded-xl bg-emerald-600 text-white font-semibold text-sm hover:bg-emerald-700 transition inline-flex items-center gap-2">
+                  <span>Продолжи кон избор на цимер</span>
+                  <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                </button>
+              </div>
+            </div>
+
+            <!-- Electronic Stamp SVG -->
+            <div class="shrink-0 mx-auto md:mx-0 stamp-rotate select-none">
+              <svg width="170" height="170" viewBox="0 0 170 170" class="text-[#0f294a]">
+                <circle cx="85" cy="85" r="78" fill="none" stroke="currentColor" stroke-width="3.5" stroke-dasharray="6 3" />
+                <circle cx="85" cy="85" r="66" fill="none" stroke="currentColor" stroke-width="2" />
+                <text x="85" y="42" text-anchor="middle" font-size="10" font-weight="800" fill="currentColor">СТУДЕНТСКИ ДОМ</text>
+                <text x="85" y="56" text-anchor="middle" font-size="8" font-weight="700" fill="currentColor">ЕЛЕКТРОНСКИ ПЕЧАТ</text>
+                <rect x="28" y="68" width="114" height="32" rx="6" fill="#059669" fill-opacity="0.12" stroke="#059669" stroke-width="1.5" />
+                <text x="85" y="83" text-anchor="middle" font-size="11" font-weight="800" fill="#047857">ЗАВЕРЕНО</text>
+                <text id="stamp-arch-text" x="85" y="95" text-anchor="middle" font-size="8.5" font-weight="700" fill="#047857">УП-2026-0001</text>
+                <text x="85" y="122" text-anchor="middle" font-size="8" font-weight="700" fill="currentColor">МОН • РСМ</text>
+                <text x="85" y="136" text-anchor="middle" font-size="7.5" fill="currentColor">ВАЖИ СО QR КОД</text>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <!-- Outcome 2: Incomplete -> Notification -->
+        <div id="docs-outcome-incomplete" class="hidden bg-amber-50 rounded-2xl border-2 border-amber-400 p-6 shadow-sm space-y-3 fade-in">
+          <div class="flex items-start gap-3">
+            <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-800 flex items-center justify-center shrink-0">
+              <i data-lucide="bell-ring" class="w-5 h-5"></i>
+            </div>
+            <div class="space-y-2 flex-1">
+              <h3 class="text-lg font-bold text-amber-950">Известување: Нецелосни документи</h3>
+              <p class="text-sm text-amber-900">Системот детектираше дека недостасуваат следните документи пред да може да се испрати пријавата до студентскиот дом:</p>
+              <ul id="missing-docs-list" class="list-disc pl-5 text-sm font-semibold text-amber-950 space-y-1"></ul>
+              <p class="text-xs text-amber-800 pt-1">Ве молиме прикачете ги наведените документи погоре и повторно кликнете „Проверка“ па „Испрати документи до домот“.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 4: ROOMMATE -->
+      <div id="step-4" class="step-panel hidden space-y-6">
+        <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-5">
+          <div>
+            <h2 class="text-xl font-bold text-slate-900">Чекор 4: Избор на цимер и доделување соба</h2>
+            <p class="text-sm text-slate-600 mt-1">Изберете дали веќе имате цимер со кого сакате да делите соба или сакате AI да ви пронајде најкомпатибилен цимер.</p>
+          </div>
+
+          <div class="p-3.5 rounded-xl bg-blue-50 border border-blue-200 text-xs sm:text-sm text-blue-900 flex items-start gap-2.5">
+            <i data-lucide="shield-alert" class="w-5 h-5 text-blue-700 shrink-0 mt-0.5"></i>
+            <div>
+              <span class="font-bold">Важно правило за пол:</span> Во студентска соба може да бидат сместени само студенти од <strong>истиот пол</strong> (мешање е забрането), освен во случај студентите да се <strong>брат/сестра</strong> или да се достави <strong>изјава за взаемна потврда</strong> од двата студенти.
+            </div>
+          </div>
+
+          <!-- Two Roommate Mode Tabs -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <button type="button" id="tab-have-roommate" class="p-4 rounded-xl border-2 border-[#0f294a] bg-blue-50/50 text-left transition">
+              <div class="font-bold text-slate-900 flex items-center gap-2">
+                <i data-lucide="users" class="w-5 h-5 text-[#0f294a]"></i>
+                Имам цимер
+              </div>
+              <div class="text-xs text-slate-600 mt-1">Внесете ЕМБГ или МОН ID на вашиот цимер за да добиете иста соба.</div>
+            </button>
+            <button type="button" id="tab-find-roommate" class="p-4 rounded-xl border-2 border-slate-200 bg-white hover:border-slate-300 text-left transition">
+              <div class="font-bold text-slate-900 flex items-center gap-2">
+                <i data-lucide="sparkles" class="w-5 h-5 text-emerald-600"></i>
+                Пронајди цимер (AI)
+              </div>
+              <div class="text-xs text-slate-600 mt-1">Одговорете на 7 кратки прашања и Qwen3 Embedding ќе пресмета компатибилност.</div>
+            </button>
+          </div>
+
+          <!-- MODE A: HAVE ROOMMATE -->
+          <div id="panel-have-roommate" class="space-y-4 pt-2">
+            <form id="have-roommate-form" class="flex flex-col sm:flex-row gap-3">
+              <input id="roommate-id-input" type="text" placeholder="Внесете ЕМБГ или МОН ID на цимерот (пр. MON-2026-1099)" class="flex-1 px-4 py-3 rounded-xl border border-slate-300 text-sm font-mono uppercase focus:outline-none focus:ring-2 focus:ring-[#0f294a]" />
+              <button type="submit" class="px-6 py-3 rounded-xl bg-[#0f294a] text-white text-sm font-semibold hover:bg-[#163a66] transition">
+                Провери цимер
+              </button>
+            </form>
+
+            <div class="flex flex-wrap gap-2">
+              <span class="text-xs text-slate-500 self-center">Демо цимери:</span>
+              <button type="button" data-demo-rm="MON-2026-1099" class="demo-rm-btn text-xs px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200">MON-2026-1099 (Бојан • Машки)</button>
+              <button type="button" data-demo-rm="MON-2026-4091" class="demo-rm-btn text-xs px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200">MON-2026-4091 (Ана • Женски)</button>
+              <button type="button" data-demo-rm="MON-2026-1043" class="demo-rm-btn text-xs px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200">MON-2026-1043 (Марија Петровска • Сестра)</button>
+            </div>
+
+            <div id="have-roommate-result" class="hidden space-y-4 fade-in"></div>
+          </div>
+
+          <!-- MODE B: FIND ROOMMATE -->
+          <div id="panel-find-roommate" class="hidden space-y-5 pt-2">
+            <form id="questionnaire-form" class="space-y-4">
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4" id="questions-grid"></div>
+              <button type="submit" class="px-6 py-3 rounded-xl bg-emerald-600 text-white font-semibold text-sm hover:bg-emerald-700 transition flex items-center gap-2">
+                <i data-lucide="cpu" class="w-4 h-4"></i>
+                <span>Пресметај AI компатибилност (Qwen3 Embedding 0.6B)</span>
+              </button>
+            </form>
+            <div id="ai-matches-container" class="hidden space-y-3 pt-2 fade-in"></div>
+          </div>
+
+          <!-- Final Room Confirmation -->
+          <div id="room-confirmed-banner" class="hidden p-5 rounded-2xl bg-emerald-50 border-2 border-emerald-500 space-y-2 fade-in"></div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- VIEW: ADMIN PANEL -->
+    <section id="view-admin" class="hidden fade-in space-y-6">
+      <div class="bg-gradient-to-r from-[#0f294a] to-[#1e3a5f] rounded-2xl p-6 text-white shadow-sm flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <span class="text-xs font-semibold uppercase tracking-wider text-amber-300">Служба на студентски дом • Администратор</span>
+          <h2 class="text-2xl font-extrabold mt-1">Админ панел за прием и електронска заверка</h2>
+          <p class="text-sm text-slate-200 mt-1">Преглед на поднесени документи, одобрување со електронски печат, враќање на нецелосни пријави и контрола на цимери.</p>
+        </div>
+        <div class="flex items-center gap-2 bg-white/10 border border-white/20 rounded-xl px-4 py-2.5 text-xs">
+          <i data-lucide="shield-check" class="w-4 h-4 text-emerald-300"></i>
+          <span>Најавен: <strong>Референт ДСД „Скопје“</strong></span>
+        </div>
+      </div>
+
+      <!-- Admin KPIs -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4" id="admin-kpis"></div>
+
+      <!-- Filter Tabs & Table -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="p-4 sm:p-5 border-b border-slate-200 flex flex-wrap items-center justify-between gap-3">
+          <h3 class="font-bold text-slate-900">Пристигнати апликации за вселување</h3>
+          <div class="flex flex-wrap gap-1.5" id="admin-filters">
+            <button type="button" data-filter="all" class="admin-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#0f294a] text-white">Сите</button>
+            <button type="button" data-filter="pending" class="admin-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">Чека одобрување</button>
+            <button type="button" data-filter="approved" class="admin-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">Заверени</button>
+            <button type="button" data-filter="incomplete" class="admin-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">Нецелосни</button>
+          </div>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-sm border-collapse">
+            <thead>
+              <tr class="bg-slate-50 text-slate-600 text-xs uppercase border-b border-slate-200">
+                <th class="p-3.5">Студент</th>
+                <th class="p-3.5">МОН ID</th>
+                <th class="p-3.5">Студентски дом</th>
+                <th class="p-3.5">Документи</th>
+                <th class="p-3.5">Статус</th>
+                <th class="p-3.5">Архивски бр.</th>
+                <th class="p-3.5 text-right">Акција</th>
+              </tr>
+            </thead>
+            <tbody id="admin-table-body" class="divide-y divide-slate-200"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Admin Inspector Panel -->
+      <div id="admin-inspect-panel" class="hidden bg-white rounded-2xl border-2 border-[#0f294a] p-6 shadow-md space-y-5 fade-in"></div>
+
+      <!-- UJP Register Firms Reference Table -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="p-4 sm:p-5 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 class="font-bold text-slate-900 text-sm sm:text-base">УЈП Регистар на фирми (vezilka-ai/aj-hak-datasets-ujp-dzs • register_firms)</h3>
+            <p class="text-xs text-slate-500">Референтна база за проверка на статус, ЕДБ, ЕМБС и ДДВ регистрација на работодавачите на родителите</p>
+          </div>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs border-collapse">
+            <thead>
+              <tr class="bg-slate-50 text-slate-600 uppercase border-b border-slate-200">
+                <th class="p-3">Назив (name)</th>
+                <th class="p-3">ЕДБ / ЕМБС</th>
+                <th class="p-3">Општина и Регион</th>
+                <th class="p-3">Форма / Вработени</th>
+                <th class="p-3">ДДВ / Статус</th>
+              </tr>
+            </thead>
+            <tbody id="admin-firms-body" class="divide-y divide-slate-200"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- VEZILKA Models Modal -->
+  <div id="models-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-3xl w-full max-h-[85vh] overflow-y-auto p-6 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between border-b border-slate-200 pb-3">
+        <div>
+          <h3 class="font-bold text-lg text-slate-900">VEZILKA AI Модели и Ендпоинти</h3>
+          <p class="text-xs text-slate-500">Интегрирани сервиси за обработка на јазик, OCR, NER, аудио и векторско пребарување</p>
+        </div>
+        <button type="button" id="btn-close-models" class="p-2 rounded-lg hover:bg-slate-100 text-slate-500">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="w-full text-left text-xs sm:text-sm border-collapse">
+          <thead>
+            <tr class="bg-[#0f294a] text-white">
+              <th class="p-2.5 rounded-tl-lg">Задача</th>
+              <th class="p-2.5">Модел</th>
+              <th class="p-2.5">Ендпоинт</th>
+              <th class="p-2.5">Влез → Излез</th>
+              <th class="p-2.5 rounded-tr-lg">Улога во апликацијата</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-200">
+            <tr><td class="p-2.5 font-semibold">Language Model</td><td class="p-2.5">Qwen4 35B A3B</td><td class="p-2.5 font-mono text-xs">/chat/completions</td><td class="p-2.5">Text → Text</td><td class="p-2.5 text-slate-600">Chatbot и проверка на документи</td></tr>
+            <tr class="bg-slate-50"><td class="p-2.5 font-semibold">Text Embeddings</td><td class="p-2.5">Qwen3 Embedding 0.6B</td><td class="p-2.5 font-mono text-xs">/embeddings</td><td class="p-2.5">Text → Vector</td><td class="p-2.5 text-slate-600">Компатибилност на цимери</td></tr>
+            <tr><td class="p-2.5 font-semibold">Speech to Text</td><td class="p-2.5">Whisper, Moonshine Base/Tiny</td><td class="p-2.5 font-mono text-xs">/audio/transcriptions</td><td class="p-2.5">Audio → Text</td><td class="p-2.5 text-slate-600">Гласовно внесување во Chatbot</td></tr>
+            <tr class="bg-slate-50"><td class="p-2.5 font-semibold">Text to Speech</td><td class="p-2.5">OmniVoice</td><td class="p-2.5 font-mono text-xs">/audio/speech</td><td class="p-2.5">Text → Audio</td><td class="p-2.5 text-slate-600">Читање на одговори на глас</td></tr>
+            <tr><td class="p-2.5 font-semibold">OCR</td><td class="p-2.5">dots.mocr</td><td class="p-2.5 font-mono text-xs">/chat/completions</td><td class="p-2.5">Image → Text</td><td class="p-2.5 text-slate-600">Читање лична карта, индекс, ПП50</td></tr>
+            <tr class="bg-slate-50"><td class="p-2.5 font-semibold">NER</td><td class="p-2.5">GLiNER</td><td class="p-2.5 font-mono text-xs">/chat/completions</td><td class="p-2.5">Text → Text</td><td class="p-2.5 text-slate-600">Извлекување ЕМБГ, износи, шифри</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- Document Viewer Modal -->
+  <div id="doc-preview-modal" class="hidden fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[88vh] flex flex-col overflow-hidden shadow-2xl">
+      <div class="px-5 py-3.5 bg-[#0f294a] text-white flex items-center justify-between gap-3">
+        <div class="min-w-0">
+          <div id="doc-modal-title" class="font-bold text-sm sm:text-base truncate">Преглед на документ</div>
+          <div id="doc-modal-sub" class="text-xs text-slate-300 truncate"></div>
+        </div>
+        <button type="button" id="btn-close-doc-modal" class="p-1.5 rounded-lg hover:bg-white/15 text-white shrink-0">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div id="doc-modal-body" class="p-5 overflow-y-auto flex-1 bg-slate-50"></div>
+    </div>
+  </div>
+
+  <script>
+    // Grounded Dataset: vezilka-ai/aj-hak-datasets-ujp-dzs (register_firms, rows 0-5)
+    const REGISTER_FIRMS = [
+      { row: 0, edb: '9927514887009', embs: '9976430', name: 'PointAgro', legal_name: 'Друштво за земјоделство, трговија и услуги PointAgro ДОО увоз-извоз Виница', legal_form: 'ДОО', address: 'ул. Никола Карев 54', municipality_name: 'Виница', region: 'Источен регион', employees: 1, status: 'active', vat_registered: 0, vat_number: null },
+      { row: 1, edb: '9906684811339', embs: '9979971', name: 'Кире Нацевски', legal_name: 'Трговец поединец за земјоделска дејност Кире Нацевски ТП Македонска Каменица', legal_form: 'ТП', address: 'ул. Цвета Ангеловска 79', municipality_name: 'Македонска Каменица', region: 'Источен регион', employees: 2, status: 'active', vat_registered: 0, vat_number: null },
+      { row: 2, edb: '9908086476458', embs: '9931673', name: 'Смартфарм', legal_name: 'Друштво за земјоделство, трговија и услуги Смартфарм ДОО Свети Николе', legal_form: 'ДОО', address: 'ул. Атанас Ѓорѓиевски 34', municipality_name: 'Свети Николе', region: 'Вардарски регион', employees: 4, status: 'active', vat_registered: 1, vat_number: 'MK9908086476458' },
+      { row: 3, edb: '9931377273225', embs: '9906734', name: 'Топтим', legal_name: 'Друштво за земјоделство, трговија и услуги ТОПТИМ ДОО Битола', legal_form: 'ДОО', address: 'ул. Соња Велјанова 18', municipality_name: 'Битола', region: 'Пелагониски регион', employees: 2, status: 'active', vat_registered: 1, vat_number: 'MK9931377273225' },
+      { row: 4, edb: '9984047201411', embs: '9971946', name: 'Миновски Овоштарник', legal_form: 'ДООЕЛ', legal_name: 'Друштво за земјоделство, трговија и услуги МИНОВСКИ ОВОШТАРНИК ДООЕЛ Скопје', address: 'ул. Славе Тодоров бр. 83', municipality_name: 'Аеродром', region: 'Скопски регион', employees: 0, status: 'active', vat_registered: 0, vat_number: null },
+      { row: 5, edb: '9914175629404', embs: '9953401', name: 'Вест Овоштарник', legal_form: 'ДООЕЛ', legal_name: 'Друштво за земјоделство, трговија и услуги Вест Овоштарник ДООЕЛ Кочани', address: 'ул. Блаже Конески бр. 21', municipality_name: 'Кочани', region: 'Источен регион', employees: 7, status: 'active', vat_registered: 1, vat_number: 'MK9914175629404' }
+    ];
+
+    // Grounded MON 2026/2027 Dorms & Student Demo Data
+    const DORMS = {
+      'goce': { id: 'goce', name: 'ДСД „Скопје“ (Гоце Делчев)', city: 'Скопје', type: 'Тип 2', rent: 3410, bedsTotal: 1216, bedsFirstYear: 244, giro: '100000000063095 • Сметка 720014011878912 • Шифра 723019' },
+      'stiv_zgradi': { id: 'stiv_zgradi', name: 'Стив Наумов Згради', city: 'Скопје', type: 'Тип 1', rent: 6600, bedsTotal: 1014, bedsFirstYear: 202, giro: '100000000063095 • Сметка 720014011878912 • Шифра 723019' },
+      'stiv_baraki': { id: 'stiv_baraki', name: 'Стив Наумов - Бараки', city: 'Скопје', type: 'Тип 2', rent: 3410, bedsTotal: 138, bedsFirstYear: 27, giro: '100000000063095 • Сметка 720014011878912 • Шифра 723019' },
+      'koco_racin': { id: 'koco_racin', name: 'ДСД „Кочо Рацин“', city: 'Битола', type: 'Тип 2', rent: 3410, bedsTotal: 385, bedsFirstYear: 77, giro: '100000000063095 • Сметка 725014022104510 • Шифра 723019' },
+      'nikola_karev': { id: 'nikola_karev', name: 'ДСД „Никола Карев“', city: 'Охрид', type: 'Тип 2', rent: 3410, bedsTotal: 102, bedsFirstYear: 21, giro: '100000000063095 • Сметка 726014031098211 • Шифра 723019' },
+      'miladinovci': { id: 'miladinovci', name: 'ДСД „Браќа Миладиновци“', city: 'Штип', type: 'Тип 2', rent: 3410, bedsTotal: 236, bedsFirstYear: 47, giro: '100000000063095 • Сметка 727014045512300 • Шифра 723019' },
+      'tetovo': { id: 'tetovo', name: 'ДСД „Тетово“', city: 'Тетово', type: 'Тип 2', rent: 3410, bedsTotal: 295, bedsFirstYear: 59, giro: '100000000063095 • Сметка 728014051120410 • Шифра 723019' },
+      'hiljadnikov': { id: 'hiljadnikov', name: 'ПСД „Хилјадников“', city: 'Штип', type: 'Приватен', rent: 3410, bedsTotal: 60, bedsFirstYear: 12, giro: '210064512309811 • Шифра 723019' },
+      'logos': { id: 'logos', name: 'ПСД „Логос“', city: 'Штип', type: 'Приватен', rent: 3410, bedsTotal: 52, bedsFirstYear: 10, giro: '200003112098415 • Шифра 723019' }
+    };
+
+    const STUDENTS = {
+      'MON-2026-1042': { monId: 'MON-2026-1042', embg: '1405005450012', name: 'Марко Петровски', gender: 'Машки', faculty: 'ФИНКИ (УКИМ) • II година', group: 'Втора група (висок успех)', dormId: 'goce', exemptRent: false, vector: [0.2, 0.8, 0.7, 0.1, 0.4, 0.9, 0.6] },
+      'MON-2026-2088': { monId: 'MON-2026-2088', embg: '2209007455031', name: 'Елена Стојановска', gender: 'Женски', faculty: 'Медицински факултет (УКИМ) • I година', group: 'Трета група (редовен студент)', dormId: 'stiv_zgradi', exemptRent: false, vector: [0.1, 0.9, 0.9, 0.0, 0.2, 0.5, 0.3] },
+      'MON-2026-3015': { monId: 'MON-2026-3015', embg: '0311004410088', name: 'Стефан Николовски', gender: 'Машки', faculty: 'Технички факултет (УКЛО) • III година', group: 'Посебен основ (ослободен од станарина - дете на бранител)', dormId: 'koco_racin', exemptRent: true, vector: [0.6, 0.6, 0.7, 0.2, 0.5, 0.7, 0.8] },
+      'MON-2026-4091': { monId: 'MON-2026-4091', embg: '1803005455029', name: 'Ана Трајковска', gender: 'Женски', faculty: 'Економски факултет (УКИМ) • II година', group: 'Втора група (висок успех)', dormId: 'goce', exemptRent: false, vector: [0.4, 0.7, 0.8, 0.0, 0.6, 0.6, 0.5] },
+      'MON-2026-1099': { monId: 'MON-2026-1099', embg: '0907005450044', name: 'Бојан Илиевски', gender: 'Машки', faculty: 'ФЕИТ (УКИМ) • II година', group: 'Трета група (редовен студент)', dormId: 'goce', exemptRent: false, vector: [0.25, 0.85, 0.75, 0.0, 0.35, 0.85, 0.6] },
+      'MON-2026-1043': { monId: 'MON-2026-1043', embg: '1405005455019', name: 'Марија Петровска', gender: 'Женски', faculty: 'Правен факултет (УКИМ) • II година', group: 'Трета група (редовен студент)', dormId: 'goce', exemptRent: false, vector: [0.3, 0.8, 0.8, 0.0, 0.4, 0.7, 0.5] },
+      'MON-2026-1120': { monId: 'MON-2026-1120', embg: '1102005450077', name: 'Давид Костовски', gender: 'Машки', faculty: 'Машински факултет (УКИМ) • II година', group: 'Трета група (редовен студент)', dormId: 'goce', exemptRent: false, vector: [0.8, 0.3, 0.4, 0.8, 0.9, 0.4, 0.9] },
+      'MON-2026-1155': { monId: 'MON-2026-1155', embg: '2704006450015', name: 'Лука Георгиевски', gender: 'Машки', faculty: 'ФИНКИ (УКИМ) • I година', group: 'Втора група (висок успех)', dormId: 'goce', exemptRent: false, vector: [0.2, 0.75, 0.8, 0.1, 0.3, 0.9, 0.5] },
+      'MON-2026-2110': { monId: 'MON-2026-2110', embg: '0512006455066', name: 'Сара Митревска', gender: 'Женски', faculty: 'Фармацевтски факултет (УКИМ) • I година', group: 'Втора група (висок успех)', dormId: 'stiv_zgradi', exemptRent: false, vector: [0.15, 0.9, 0.85, 0.0, 0.25, 0.6, 0.3] }
+    };
+
+    const QUESTIONS = [
+      { id: 'q1', label: '1. Кога обично легнувате да спиете?', options: [{ t: 'Рано (до 23:00)', v: 0.15 }, { t: 'Умерено (23:00–01:00)', v: 0.5 }, { t: 'Доцна (по 01:00)', v: 0.9 }] },
+      { id: 'q2', label: '2. Каква атмосфера ви треба за учење во соба?', options: [{ t: 'Целосна тишина', v: 0.9 }, { t: 'Умерена тишина', v: 0.5 }, { t: 'Не ми пречи позадинска бучава', v: 0.2 }] },
+      { id: 'q3', label: '3. Колку ви е важна уредноста во собата?', options: [{ t: 'Многу уредно секој ден', v: 0.9 }, { t: 'Стандардно / викенд чистење', v: 0.5 }, { t: 'Опуштено', v: 0.2 }] },
+      { id: 'q4', label: '4. Дали пушите или ви пречи чад?', options: [{ t: 'Не пушам и барам непушач', v: 0.0 }, { t: 'Не пушам, но не ми пречи', v: 0.4 }, { t: 'Пушам (на тераса/надвор)', v: 0.9 }] },
+      { id: 'q5', label: '5. Колку често планирате да имате гости во соба?', options: [{ t: 'Ретко / само со најава', v: 0.2 }, { t: 'Повремено', v: 0.5 }, { t: 'Често / дружељубив сум', v: 0.9 }] },
+      { id: 'q6', label: '6. Главни интереси и хобија?', options: [{ t: 'Технологија, програмирање, книги', v: 0.9 }, { t: 'Спорт, фитнес, излегувања', v: 0.5 }, { t: 'Уметност, филмови, гејминг', v: 0.7 }] },
+      { id: 'q7', label: '7. Слушање музика / гејминг во соба?', options: [{ t: 'Секогаш со слушалки', v: 0.3 }, { t: 'Понекогаш тивко', v: 0.6 }, { t: 'Сакам звучници / гласно', v: 0.9 }] }
+    ];
+
+    const state = {
+      view: 'home',
+      step: 1,
+      ttsEnabled: false,
+      student: null,
+      paid: false,
+      docs: {},
+      docUrls: {},
+      verifiedComplete: false,
+      archiveNumber: null,
+      roommateMode: 'have',
+      roomConfirmed: null
+    };
+
+    // Navigation
+    function setView(viewName) {
+      state.view = viewName;
+      ['home', 'chatbot', 'vseluvanje', 'admin'].forEach(v => {
+        document.getElementById(`view-${v}`).classList.toggle('hidden', v !== viewName);
+      });
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        const active = btn.dataset.nav === viewName;
+        btn.className = `nav-btn px-3 py-1.5 rounded-lg text-sm font-medium transition ${active ? 'bg-white/15 text-white' : 'text-slate-200 hover:bg-white/10'}`;
+      });
+      if (viewName === 'vseluvanje') renderStepper();
+      if (viewName === 'admin') renderAdminPanel();
+      lucide.createIcons();
+    }
+
+    function setStep(stepNum) {
+      if (stepNum > 1 && !state.student) return;
+      if (stepNum > 2 && !state.paid) return;
+      if (stepNum > 3 && !state.verifiedComplete) return;
+      state.step = stepNum;
+      [1, 2, 3, 4].forEach(n => {
+        document.getElementById(`step-${n}`).classList.toggle('hidden', n !== stepNum);
+      });
+      renderStepper();
+      lucide.createIcons();
+    }
+
+    function renderStepper() {
+      document.querySelectorAll('.step-pill').forEach(el => {
+        const n = Number(el.dataset.step);
+        const unlocked = n === 1 || (n === 2 && state.student) || (n === 3 && state.paid) || (n === 4 && state.verifiedComplete);
+        const active = state.step === n;
+        const done = (n === 1 && state.student && state.step > 1) || (n === 2 && state.paid && state.step > 2) || (n === 3 && state.verifiedComplete && state.step > 3) || (n === 4 && state.roomConfirmed);
+        el.disabled = !unlocked;
+        el.className = `step-pill flex items-center gap-2.5 p-2.5 rounded-xl border text-left transition ${
+          active ? 'border-[#0f294a] bg-blue-50/70' : done ? 'border-emerald-300 bg-emerald-50/50' : unlocked ? 'border-slate-200 bg-white hover:bg-slate-50' : 'border-slate-200 bg-slate-100 opacity-55 cursor-not-allowed'
+        }`;
+        const badge = el.querySelector('.step-num');
+        badge.className = `step-num w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold shrink-0 ${
+          done ? 'bg-emerald-600 text-white' : active ? 'bg-[#0f294a] text-white' : 'bg-slate-200 text-slate-700'
+        }`;
+        badge.textContent = done ? '✓' : String(n);
+      });
+    }
+
+    // Chatbot Logic (Qwen4 35B A3B knowledge base)
+    function appendChatMsg(role, htmlText) {
+      const box = document.getElementById('chat-messages');
+      const isUser = role === 'user';
+      const wrap = document.createElement('div');
+      wrap.className = `flex ${isUser ? 'justify-end' : 'justify-start'}`;
+      wrap.innerHTML = `
+        <div class="max-w-[85%] sm:max-w-[75%] rounded-2xl px-4 py-3 text-sm leading-relaxed shadow-sm ${
+          isUser ? 'bg-[#0f294a] text-white rounded-br-sm' : 'bg-white border border-slate-200 text-slate-800 rounded-bl-sm'
+        }">${htmlText}</div>`;
+      box.appendChild(wrap);
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function getBotReply(query) {
+      const q = query.toLowerCase();
+      if (q.includes('документ') || q.includes('вселување') && !q.includes('уплат')) {
+        return `<strong>Потребни документи при вселување во студентски дом:</strong><br>
+        1. <strong>Лична карта</strong> (важечка, на увид и фотокопија)<br>
+        2. <strong>Индекс</strong> (доказ за упис и идентификација)<br>
+        3. <strong>Потврда за редовен студент</strong> од факултетот за тековната студиска година<br>
+        4. <strong>Две мали фотографии</strong> (за легитимација и картон)<br>
+        5. <strong>Обрасци од домот</strong> (Договор за сместување, изјава за материјална одговорност и евидентен лист — се пополнуваат при вселување)<br>
+        6. <strong>3 уплатници (Образец ПП50)</strong>.<br><br>
+        <em>Забелешка: При конкурирање на e-uslugi.mon.gov.mk се прикачуваат и УППИ образец, уверение за испити и изјави, додека УЈП/АВРСМ/МВР ги обезбедува МОН по службена должност.</em>`;
+      }
+      if (q.includes('уплат') || q.includes('пп50') || q.includes('пари') || q.includes('цена') || q.includes('плаќа')) {
+        return `<strong>Трите уплатници (Образец ПП50) пред влез во соба:</strong><br>
+        • <strong>Уплата за документи:</strong> околу <strong>500 ден.</strong> (легитимација и административни трошоци)<br>
+        • <strong>Станарина за прв месец:</strong> <strong>3.410 – 3.645 ден.</strong> за Тип 2 и приватни домови, или <strong>6.600 ден.</strong> за Тип 1 (енергетски ефикасен дом, пр. Стив Наумов Згради)<br>
+        • <strong>Одржување и амортизација:</strong> <strong>1.200 ден.</strong> (годишен надомест)<br><br>
+        Задолжително проверете ја жиро-сметката и приходната шифра на конкретниот дом (или платете директно во делот „Вселување“ каде AI ги генерира ПП50 автоматски).`;
+      }
+      if (q.includes('ослобод') || q.includes('бранител') || q.includes('партиципација')) {
+        return `Студентите ослободени од партиципација по посебен основ (на пример <strong>деца на бранители</strong>, деца без родители или лица со посебни потреби) наместо уплатница за станарина приложуваат <strong>соодветно уверение во оригинал или нотарски заверено</strong>, а плаќаат само за <strong>документи (500 ден.)</strong> и <strong>одржување/амортизација (1.200 ден.)</strong>.`;
+      }
+      if (q.includes('домов') || q.includes('конкурс') || q.includes('легла') || q.includes('2026')) {
+        return `<strong>Домови во Конкурсот на МОН 2026/2027 (вкупно 3.498 легла):</strong><br>
+        1. ДСД Скопје (Гоце Делчев) – 1.216 легла (Тип 2)<br>
+        2. Стив Наумов Згради (Скопје) – 1.014 легла (Тип 1)<br>
+        3. Стив Наумов - Бараки (Скопје) – 138 легла (Тип 2)<br>
+        4. ДСД Кочо Рацин (Битола) – 385 легла (Тип 2)<br>
+        5. ДСД Тетово – 295 легла (Тип 2)<br>
+        6. ДСД Браќа Миладиновци (Штип) – 236 легла (Тип 2)<br>
+        7. ДСД Никола Карев (Охрид) – 102 легла (Тип 2)<br>
+        8. ПСД Хилјадников (Штип) – 60 легла (Приватен)<br>
+        9. ПСД Логос (Штип) – 52 легла (Приватен)`;
+      }
+      if (q.includes('цимер') || q.includes('пол') || q.includes('брат') || q.includes('сестра') || q.includes('машко') || q.includes('женско')) {
+        return `Во студентска соба смеат да бидат сместени <strong>само студенти од истиот пол</strong> — мешањето е строго забрането.<br><br>
+        <strong>Единствен исклучок:</strong> Доколку студентите се <strong>брат и сестра</strong> или достават <strong>Изјава за взаемна потврда од двата студенти</strong> (во чекорот „Цимер“ има посебно поле за штиклирање за ваков случај). Ако немате цимер, нашиот модел <em>Qwen3 Embedding 0.6B</em> ќе ви предложи компатибилни цимери од истиот пол.`;
+      }
+      if (q.includes('рок') || q.includes('присуство') || q.includes('родител')) {
+        return `Вселувањето се врши во рок од <strong>најдоцна 10 дена</strong> од објавувањето на конечниот список, со <strong>лично присуство</strong> на студентот. Во исклучителни оправдани случаи, процедурата може да ја заврши само родител со документ за идентификација.`;
+      }
+      return `Разбрав! Можам да ви помогнам со сè околу <strong>документите за вселување</strong>, <strong>3-те уплатници ПП50</strong>, <strong>листата на домови (2026/2027)</strong>, <strong>ослободувањето од станарина</strong> или <strong>правилата за цимер</strong>. Изберете некое од брзите прашања погоре или кликнете „Премини на Вселување“ за да започнете со вашиот МОН ID.`;
+    }
+
+    function sendChat(text) {
+      if (!text.trim()) return;
+      appendChatMsg('user', text.replace(/</g, '&lt;'));
+      setTimeout(() => {
+        const reply = getBotReply(text);
+        appendChatMsg('bot', reply);
+        if (state.ttsEnabled && 'speechSynthesis' in window) {
+          try {
+            window.speechSynthesis.cancel();
+            const u = new SpeechSynthesisUtterance(reply.replace(/<[^>]+>/g, ' '));
+            u.lang = 'mk-MK';
+            window.speechSynthesis.speak(u);
+          } catch (_) {}
+        }
+      }, 280);
+    }
+
+    // Step 1: Load MON ID
+    function loadStudentById(rawId) {
+      const id = rawId.trim().toUpperCase();
+      const errEl = document.getElementById('mon-id-error');
+      let found = STUDENTS[id];
+      if (!found && id.length >= 4) {
+        // Support custom manual MON ID by creating a realistic profile in Гоце Делчев
+        found = {
+          monId: id,
+          embg: '1008005450091',
+          name: 'Студент (' + id + ')',
+          gender: 'Машки',
+          faculty: 'УКИМ Скопје • II година',
+          group: 'Трета група (редовен студент)',
+          dormId: 'goce',
+          exemptRent: false,
+          vector: [0.3, 0.7, 0.7, 0.1, 0.4, 0.8, 0.5]
+        };
+      }
+      if (!found) {
+        errEl.textContent = 'Ве молиме внесете валиден МОН ID број (на пр. MON-2026-1042).';
+        errEl.classList.remove('hidden');
+        return;
+      }
+      errEl.classList.add('hidden');
+      state.student = found;
+      state.paid = false;
+      state.docs = {};
+      state.verifiedComplete = false;
+      state.archiveNumber = null;
+      state.roomConfirmed = null;
+
+      const dorm = DORMS[found.dormId];
+      document.getElementById('prof-name').textContent = found.name;
+      document.getElementById('prof-gender').textContent = found.gender;
+      document.getElementById('prof-embg').textContent = found.embg;
+      document.getElementById('prof-monid').textContent = found.monId;
+      document.getElementById('prof-faculty').textContent = found.faculty;
+      document.getElementById('prof-group').textContent = found.group;
+
+      document.getElementById('dorm-type-badge').textContent = dorm.type;
+      document.getElementById('dorm-name').textContent = dorm.name;
+      document.getElementById('dorm-city').textContent = dorm.city;
+      document.getElementById('dorm-beds').textContent = `${dorm.bedsTotal} вкупно (${dorm.bedsFirstYear} за I год.)`;
+      document.getElementById('dorm-giro').textContent = dorm.giro;
+
+      document.getElementById('student-profile-card').classList.remove('hidden');
+      setupStep2Amounts();
+      renderStepper();
+      lucide.createIcons();
+    }
+
+    // Step 2: Payment
+    function setupStep2Amounts() {
+      const dorm = DORMS[state.student.dormId];
+      const docsFee = 500;
+      const rentFee = state.student.exemptRent ? 0 : dorm.rent;
+      const maintFee = 1200;
+      const total = docsFee + rentFee + maintFee;
+
+      document.getElementById('pay-docs-amount').textContent = `${docsFee} ден.`;
+      document.getElementById('pay-rent-amount').textContent = state.student.exemptRent ? '0 ден. (Ослободен)' : `${rentFee.toLocaleString('mk-MK')} ден.`;
+      document.getElementById('pay-rent-desc').textContent = state.student.exemptRent
+        ? 'Ослободен од партиципација по посебен основ (потребно уверение)'
+        : `Доделен дом: ${dorm.name} (${dorm.type})`;
+      document.getElementById('pay-maint-amount').textContent = `${maintFee.toLocaleString('mk-MK')} ден.`;
+      document.getElementById('pay-total-amount').textContent = `${total.toLocaleString('mk-MK')} ден.`;
+      document.getElementById('payment-success-box').classList.toggle('hidden', !state.paid);
+    }
+
+    // Step 3: Documents
+    function getRequiredDocsList() {
+      const list = [
+        { key: 'pp50', title: '3x Уплатници (Образец ПП50)', desc: 'Автоматски прикачени од AI по успешното онлајн плаќање', auto: true },
+        { key: 'lk', title: 'Лична карта (фотокопија)', desc: 'Важечка лична карта за идентификација' },
+        { key: 'indeks', title: 'Индекс (страна со упис)', desc: 'Доказ за запишан семестар' },
+        { key: 'potvrda', title: 'Потврда за редовен студент', desc: 'Издадена од факултетот за 2026/2027' },
+        { key: 'sliki', title: 'Две мали фотографии', desc: 'Стандарден формат за легитимација и картон' }
+      ];
+      if (state.student && state.student.exemptRent) {
+        list.push({ key: 'uverenie', title: 'Уверение за ослободување од станарина', desc: 'Оригинал или нотарски заверено уверение' });
+      }
+      return list;
+    }
+
+    function openDocumentPreview(title, fileLabel, studentObj, urlObj) {
+      const modal = document.getElementById('doc-preview-modal');
+      const body = document.getElementById('doc-modal-body');
+      document.getElementById('doc-modal-title').textContent = title;
+      document.getElementById('doc-modal-sub').textContent = fileLabel || 'Дигитален документ';
+
+      if (urlObj && urlObj.url) {
+        if (urlObj.type && urlObj.type.startsWith('image/')) {
+          body.innerHTML = `<img src="${urlObj.url}" alt="${title}" class="max-w-full h-auto rounded-xl border border-slate-200 mx-auto shadow-sm" />`;
+        } else if (urlObj.type === 'application/pdf') {
+          body.innerHTML = `<iframe src="${urlObj.url}" class="w-full h-[62vh] rounded-xl border border-slate-200 bg-white"></iframe>`;
+        } else {
+          body.innerHTML = `<div class="p-4 rounded-xl bg-white border border-slate-200 text-sm text-slate-700">Прикачен фајл: <strong>${fileLabel}</strong> (<a href="${urlObj.url}" download="${fileLabel}" class="text-[#0f294a] underline font-semibold">Преземи</a>)</div>`;
+        }
+      } else {
+        const st = studentObj || state.student || { name: 'Студент', monId: 'MON-2026', embg: '0000000000000', faculty: 'УКИМ', dormId: 'goce' };
+        const dorm = DORMS[st.dormId] || DORMS['goce'];
+        body.innerHTML = `
+          <div class="bg-white rounded-xl border border-slate-300 p-6 shadow-sm space-y-4 text-sm">
+            <div class="flex items-center justify-between border-b border-slate-200 pb-3">
+              <div>
+                <div class="text-xs font-bold text-[#0f294a] uppercase">Република Северна Македонија • Електронски документ</div>
+                <div class="text-base font-extrabold text-slate-900 mt-0.5">${title}</div>
+              </div>
+              <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">Верификуван приказ</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+              <div class="p-2.5 rounded-lg bg-slate-50"><span class="text-slate-500">Студент:</span><div class="font-bold text-slate-900">${st.name}</div></div>
+              <div class="p-2.5 rounded-lg bg-slate-50"><span class="text-slate-500">МОН ID / ЕМБГ:</span><div class="font-mono font-bold text-slate-900">${st.monId} • ${st.embg || '—'}</div></div>
+              <div class="p-2.5 rounded-lg bg-slate-50 col-span-full"><span class="text-slate-500">Студентски дом / Сметка:</span><div class="font-semibold text-slate-900">${dorm.name} (${dorm.giro})</div></div>
+              <div class="p-2.5 rounded-lg bg-slate-50 col-span-full"><span class="text-slate-500">Идентификатор на фајл:</span><div class="font-mono text-slate-800">${fileLabel}</div></div>
+            </div>
+          </div>`;
+      }
+      modal.classList.remove('hidden');
+      lucide.createIcons();
+    }
+
+    function renderDocsChecklist() {
+      const container = document.getElementById('docs-checklist');
+      const items = getRequiredDocsList();
+      container.innerHTML = items.map(item => {
+        const attached = state.docs[item.key];
+        return `
+          <div class="p-4 rounded-xl border ${attached ? 'border-emerald-300 bg-emerald-50/40' : 'border-slate-200 bg-slate-50/60'} flex items-center justify-between gap-2">
+            <div class="min-w-0">
+              <div class="font-semibold text-sm text-slate-900 flex items-center gap-2">
+                <span>${item.title}</span>
+                ${attached ? '<span class="text-[11px] px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-bold">Прикачено</span>' : ''}
+              </div>
+              <div class="text-xs text-slate-500 mt-0.5 truncate">${attached ? attached : item.desc}</div>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              ${attached ? `<button type="button" data-open-doc="${item.key}" class="btn-open-doc px-2.5 py-1.5 rounded-lg bg-blue-50 border border-blue-200 text-xs font-semibold text-[#0f294a] hover:bg-blue-100 transition">Отвори</button>` : ''}
+              ${item.auto ? '<span class="text-xs font-semibold text-emerald-700 px-1">AI Авто</span>' : `
+                <label class="cursor-pointer px-3 py-1.5 rounded-lg bg-white border border-slate-300 hover:border-[#0f294a] text-xs font-semibold text-slate-700 transition">
+                  <span>${attached ? 'Замени' : 'Прикачи'}</span>
+                  <input type="file" data-doc-key="${item.key}" class="hidden doc-file-input" />
+                </label>
+              `}
+            </div>
+          </div>`;
+      }).join('');
+
+      document.querySelectorAll('.doc-file-input').forEach(inp => {
+        inp.addEventListener('change', e => {
+          const file = e.target.files[0];
+          if (file) {
+            const key = e.target.dataset.docKey;
+            state.docs[key] = `Фајл: ${file.name}`;
+            state.docUrls[key] = { url: URL.createObjectURL(file), type: file.type };
+            renderDocsChecklist();
+          }
+        });
+      });
+
+      document.querySelectorAll('.btn-open-doc').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const key = btn.dataset.openDoc;
+          const item = getRequiredDocsList().find(i => i.key === key);
+          openDocumentPreview(item ? item.title : key, state.docs[key], state.student, state.docUrls[key]);
+        });
+      });
+    }
+
+    function openDocsReviewPanel() {
+      const panel = document.getElementById('docs-review-panel');
+      const listEl = document.getElementById('review-docs-list');
+      const badgeEl = document.getElementById('review-summary-badge');
+      const chk = document.getElementById('chk-applicant-verified');
+      const submitBtn = document.getElementById('btn-submit-docs-to-dorm');
+
+      document.getElementById('docs-outcome-complete').classList.add('hidden');
+      document.getElementById('docs-outcome-incomplete').classList.add('hidden');
+
+      const items = getRequiredDocsList();
+      const attachedCount = items.filter(i => Boolean(state.docs[i.key])).length;
+      const allAttached = attachedCount === items.length;
+
+      badgeEl.textContent = `Прикачени: ${attachedCount} / ${items.length}`;
+      badgeEl.className = `text-xs font-bold px-3 py-1 rounded-full ${allAttached ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}`;
+
+      listEl.innerHTML = items.map(item => {
+        const val = state.docs[item.key];
+        const sourceTag = item.auto ? 'Автоматски од плаќање' : 'Прикачено од апликант';
+        return `
+          <div class="p-3 rounded-xl border ${val ? 'border-emerald-200 bg-emerald-50/50' : 'border-red-200 bg-red-50/50'} flex items-start justify-between gap-2">
+            <div class="min-w-0">
+              <div class="font-semibold text-slate-900 text-xs sm:text-sm">${item.title}</div>
+              <div class="text-xs ${val ? 'text-emerald-700' : 'text-red-700'} mt-0.5 truncate">${val ? `${val} (${sourceTag})` : 'Недостасува документ'}</div>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              ${val ? `<button type="button" data-review-open="${item.key}" class="btn-review-open px-2 py-1 rounded-md bg-white border border-slate-300 text-[11px] font-semibold text-[#0f294a] hover:bg-slate-100">Отвори</button>` : ''}
+              <span class="text-xs font-bold ${val ? 'text-emerald-700' : 'text-red-600'}">${val ? '✓ ОК' : '✕ Фали'}</span>
+            </div>
+          </div>`;
+      }).join('');
+
+      document.querySelectorAll('.btn-review-open').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const key = btn.dataset.reviewOpen;
+          const item = getRequiredDocsList().find(i => i.key === key);
+          openDocumentPreview(item ? item.title : key, state.docs[key], state.student, state.docUrls[key]);
+        });
+      });
+
+      chk.checked = false;
+      submitBtn.disabled = true;
+      panel.classList.remove('hidden');
+      lucide.createIcons();
+    }
+
+    function submitDocsToDorm() {
+      const outComplete = document.getElementById('docs-outcome-complete');
+      const outIncomplete = document.getElementById('docs-outcome-incomplete');
+      outComplete.classList.add('hidden');
+      outIncomplete.classList.add('hidden');
+
+      const items = getRequiredDocsList();
+      const missing = items.filter(i => !state.docs[i.key]);
+
+      if (missing.length === 0) {
+        state.verifiedComplete = true;
+        state.archiveNumber = `УП-2026-${Math.floor(10000 + Math.random() * 89999)}/1`;
+        document.getElementById('archive-number').textContent = state.archiveNumber;
+        document.getElementById('stamp-arch-text').textContent = state.archiveNumber;
+        document.getElementById('archive-date').textContent = new Date().toLocaleString('mk-MK');
+        outComplete.classList.remove('hidden');
+
+        // Sync with Admin Panel
+        const existingIdx = adminApplications.findIndex(a => a.monId === state.student.monId);
+        const appRecord = {
+          monId: state.student.monId,
+          name: state.student.name,
+          gender: state.student.gender,
+          faculty: state.student.faculty,
+          dormName: DORMS[state.student.dormId].name,
+          docsCount: `${items.length}/${items.length}`,
+          docsList: items.map(i => ({ title: i.title, file: state.docs[i.key], ok: true })),
+          applicantConfirmed: true,
+          status: 'approved',
+          archiveNo: state.archiveNumber,
+          note: 'Одобрено и заверено со електронски печат'
+        };
+        if (existingIdx >= 0) adminApplications[existingIdx] = appRecord;
+        else adminApplications.unshift(appRecord);
+      } else {
+        state.verifiedComplete = false;
+        document.getElementById('missing-docs-list').innerHTML = missing.map(m => `<li>${m.title}</li>`).join('');
+        outIncomplete.classList.remove('hidden');
+
+        const existingIdx = adminApplications.findIndex(a => a.monId === state.student.monId);
+        const appRecord = {
+          monId: state.student.monId,
+          name: state.student.name,
+          gender: state.student.gender,
+          faculty: state.student.faculty,
+          dormName: DORMS[state.student.dormId].name,
+          docsCount: `${items.length - missing.length}/${items.length}`,
+          docsList: items.map(i => ({ title: i.title, file: state.docs[i.key] || 'Недостасува', ok: Boolean(state.docs[i.key]) })),
+          applicantConfirmed: true,
+          status: 'incomplete',
+          archiveNo: '—',
+          note: `Недостасуваат: ${missing.map(m => m.title).join(', ')}`
+        };
+        if (existingIdx >= 0) adminApplications[existingIdx] = appRecord;
+        else adminApplications.unshift(appRecord);
+      }
+      renderStepper();
+      lucide.createIcons();
+    }
+
+    // Admin Panel Data & Logic
+    let adminFilter = 'all';
+    const adminApplications = [
+      {
+        monId: 'MON-2026-2088',
+        name: 'Елена Стојановска',
+        gender: 'Женски',
+        faculty: 'Медицински факултет (УКИМ) • I год.',
+        dormName: 'Стив Наумов Згради',
+        docsCount: '5/5',
+        docsList: [
+          { title: '3x Уплатници (ПП50)', file: 'Автоматски ПП50 (8.300 ден.)', ok: true },
+          { title: 'Лична карта (фотокопија)', file: 'lk_elena.pdf', ok: true },
+          { title: 'Индекс (страна со упис)', file: 'indeks_elena.jpg', ok: true },
+          { title: 'Потврда за редовен студент', file: 'potvrda_medf.pdf', ok: true },
+          { title: 'Две мали фотографии', file: 'slika_elena.jpg', ok: true }
+        ],
+        applicantConfirmed: true,
+        status: 'pending',
+        archiveNo: '—',
+        note: 'Чека преглед и електронска заверка од референт'
+      },
+      {
+        monId: 'MON-2026-3015',
+        name: 'Стефан Николовски',
+        gender: 'Машки',
+        faculty: 'Технички факултет (УКЛО) • III год.',
+        dormName: 'ДСД „Кочо Рацин“',
+        docsCount: '6/6',
+        docsList: [
+          { title: '3x Уплатници (ПП50)', file: 'Автоматски ПП50 (1.700 ден. - Ослободен)', ok: true },
+          { title: 'Лична карта (фотокопија)', file: 'lk_stefan.pdf', ok: true },
+          { title: 'Индекс (страна со упис)', file: 'indeks_stefan.pdf', ok: true },
+          { title: 'Потврда за редовен студент', file: 'potvrda_uklo.pdf', ok: true },
+          { title: 'Две мали фотографии', file: 'foto_stefan.png', ok: true },
+          { title: 'Уверение за ослободување', file: 'uverenie_branitel.pdf', ok: true }
+        ],
+        applicantConfirmed: true,
+        status: 'approved',
+        archiveNo: 'УП-2026-44102/1',
+        note: 'Одобрено и заверено со електронски печат'
+      },
+      {
+        monId: 'MON-2026-1120',
+        name: 'Давид Костовски',
+        gender: 'Машки',
+        faculty: 'Машински факултет (УКИМ) • II год.',
+        dormName: 'ДСД „Скопје“ (Гоце Делчев)',
+        docsCount: '3/5',
+        docsList: [
+          { title: '3x Уплатници (ПП50)', file: 'Автоматски ПП50 (5.110 ден.)', ok: true },
+          { title: 'Лична карта (фотокопија)', file: 'lk_david.jpg', ok: true },
+          { title: 'Индекс (страна со упис)', file: 'indeks_david.jpg', ok: true },
+          { title: 'Потврда за редовен студент', file: 'Недостасува', ok: false },
+          { title: 'Две мали фотографии', file: 'Недостасува', ok: false }
+        ],
+        applicantConfirmed: true,
+        status: 'incomplete',
+        archiveNo: '—',
+        note: 'Испратено известување за дополнување на потврда и фотографии'
+      }
+    ];
+
+    function renderAdminPanel() {
+      const total = adminApplications.length;
+      const pending = adminApplications.filter(a => a.status === 'pending').length;
+      const approved = adminApplications.filter(a => a.status === 'approved').length;
+      const incomplete = adminApplications.filter(a => a.status === 'incomplete').length;
+
+      document.getElementById('admin-kpis').innerHTML = `
+        <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm"><div class="text-xs text-slate-500">Вкупно апликации</div><div class="text-2xl font-extrabold text-slate-900 mt-1">${total}</div></div>
+        <div class="bg-white p-4 rounded-2xl border border-blue-200 shadow-sm"><div class="text-xs text-blue-700 font-semibold">Чекаат одобрување</div><div class="text-2xl font-extrabold text-blue-900 mt-1">${pending}</div></div>
+        <div class="bg-white p-4 rounded-2xl border border-emerald-200 shadow-sm"><div class="text-xs text-emerald-700 font-semibold">Заверени со печат</div><div class="text-2xl font-extrabold text-emerald-800 mt-1">${approved}</div></div>
+        <div class="bg-white p-4 rounded-2xl border border-amber-200 shadow-sm"><div class="text-xs text-amber-700 font-semibold">Нецелосни / Вратени</div><div class="text-2xl font-extrabold text-amber-800 mt-1">${incomplete}</div></div>
+      `;
+
+      const filtered = adminFilter === 'all' ? adminApplications : adminApplications.filter(a => a.status === adminFilter);
+      const statusBadge = s => {
+        if (s === 'approved') return '<span class="px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">Заверено</span>';
+        if (s === 'pending') return '<span class="px-2.5 py-1 rounded-full text-xs font-bold bg-blue-100 text-blue-800">Чека одобрување</span>';
+        return '<span class="px-2.5 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-800">Нецелосни</span>';
+      };
+
+      document.getElementById('admin-table-body').innerHTML = filtered.map(app => `
+        <tr class="hover:bg-slate-50/80 transition">
+          <td class="p-3.5"><div class="font-bold text-slate-900">${app.name}</div><div class="text-xs text-slate-500">${app.faculty}</div></td>
+          <td class="p-3.5 font-mono text-xs font-semibold">${app.monId}</td>
+          <td class="p-3.5 text-xs sm:text-sm">${app.dormName}</td>
+          <td class="p-3.5 text-xs font-semibold">${app.docsCount} <span class="text-emerald-700">(Потврдено)</span></td>
+          <td class="p-3.5">${statusBadge(app.status)}</td>
+          <td class="p-3.5 font-mono text-xs">${app.archiveNo}</td>
+          <td class="p-3.5 text-right">
+            <button type="button" data-inspect-id="${app.monId}" class="btn-admin-inspect px-3 py-1.5 rounded-lg bg-[#0f294a] text-white text-xs font-semibold hover:bg-[#163a66] transition">Прегледај</button>
+          </td>
+        </tr>
+      `).join('');
+
+      document.querySelectorAll('.btn-admin-inspect').forEach(btn => {
+        btn.addEventListener('click', () => inspectAdminApp(btn.dataset.inspectId));
+      });
+      lucide.createIcons();
+    }
+
+    function inspectAdminApp(monId) {
+      const app = adminApplications.find(a => a.monId === monId);
+      if (!app) return;
+      const panel = document.getElementById('admin-inspect-panel');
+      panel.classList.remove('hidden');
+      panel.innerHTML = `
+        <div class="flex flex-wrap items-start justify-between gap-3 border-b border-slate-200 pb-3">
+          <div>
+            <div class="text-xs font-bold text-[#0f294a] uppercase">Административен преглед на досие</div>
+            <h4 class="text-lg font-extrabold text-slate-900">${app.name} • ${app.monId}</h4>
+            <p class="text-xs text-slate-500">${app.dormName} • ${app.faculty} • Пол: ${app.gender}</p>
+          </div>
+          <button type="button" id="btn-close-inspect" class="px-3 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-semibold text-slate-700">Затвори</button>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          ${app.docsList.map(d => `
+            <div class="p-3 rounded-xl border ${d.ok ? 'border-emerald-200 bg-emerald-50/40' : 'border-red-200 bg-red-50/40'} flex items-center justify-between gap-2 text-xs sm:text-sm">
+              <div class="min-w-0"><div class="font-semibold text-slate-900 truncate">${d.title}</div><div class="text-xs text-slate-500 truncate">${d.file}</div></div>
+              <div class="flex items-center gap-1.5 shrink-0">
+                ${d.ok ? `<button type="button" data-admin-doc-idx="${app.docsList.indexOf(d)}" class="btn-admin-open-doc px-2.5 py-1 rounded-lg bg-white border border-slate-300 text-xs font-semibold text-[#0f294a] hover:bg-slate-100">Отвори</button>` : ''}
+                <span class="font-bold ${d.ok ? 'text-emerald-700' : 'text-red-600'}">${d.ok ? '✓' : '✕'}</span>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-700">
+          <strong>Статус на апликант:</strong> ${app.applicantConfirmed ? 'Апликантот штиклирал дека ги проверил сите документи.' : 'Непотврдено'} • <strong>Забелешка:</strong> ${app.note}
+        </div>
+        <div class="flex flex-wrap justify-end gap-3">
+          <button type="button" id="btn-admin-reject" class="px-4 py-2.5 rounded-xl bg-amber-100 text-amber-900 hover:bg-amber-200 text-xs sm:text-sm font-semibold transition">Врати како нецелосни (Известување)</button>
+          <button type="button" id="btn-admin-approve" class="px-5 py-2.5 rounded-xl bg-emerald-600 text-white hover:bg-emerald-700 text-xs sm:text-sm font-semibold transition">Одобри и стави електронски печат</button>
+        </div>
+      `;
+
+      document.getElementById('btn-close-inspect').addEventListener('click', () => panel.classList.add('hidden'));
+      document.querySelectorAll('.btn-admin-open-doc').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const d = app.docsList[Number(btn.dataset.adminDocIdx)];
+          const stObj = STUDENTS[app.monId] || { name: app.name, monId: app.monId, embg: '—', dormId: 'goce' };
+          const urlObj = (state.student && state.student.monId === app.monId) ? Object.values(state.docUrls).find((_, idx) => idx === Number(btn.dataset.adminDocIdx)) : null;
+          openDocumentPreview(d.title, d.file, stObj, urlObj);
+        });
+      });
+      document.getElementById('btn-admin-approve').addEventListener('click', () => {
+        app.status = 'approved';
+        if (app.archiveNo === '—') app.archiveNo = `УП-2026-${Math.floor(10000 + Math.random() * 89999)}/1`;
+        app.note = 'Одобрено и заверено со електронски печат од администратор';
+        renderAdminPanel();
+        inspectAdminApp(app.monId);
+      });
+      document.getElementById('btn-admin-reject').addEventListener('click', () => {
+        app.status = 'incomplete';
+        app.archiveNo = '—';
+        app.note = 'Вратено на доработка: испратено известување до студентот за дополнување';
+        renderAdminPanel();
+        inspectAdminApp(app.monId);
+      });
+    }
+
+    // Step 4: Roommate
+    function renderQuestions() {
+      document.getElementById('questions-grid').innerHTML = QUESTIONS.map(q => `
+        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+          <label class="block text-xs font-bold text-slate-800">${q.label}</label>
+          <select name="${q.id}" class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-sm">
+            ${q.options.map(o => `<option value="${o.v}">${o.t}</option>`).join('')}
+          </select>
+        </div>
+      `).join('');
+    }
+
+    function cosineSim(a, b) {
+      let dot = 0, ma = 0, mb = 0;
+      for (let i = 0; i < a.length; i++) {
+        dot += a[i] * b[i];
+        ma += a[i] * a[i];
+        mb += b[i] * b[i];
+      }
+      return Math.round((dot / (Math.sqrt(ma) * Math.sqrt(mb))) * 100);
+    }
+
+    function checkSpecificRoommate(raw) {
+      const q = raw.trim().toUpperCase();
+      const target = Object.values(STUDENTS).find(s => s.monId === q || s.embg === q);
+      const resEl = document.getElementById('have-roommate-result');
+      resEl.classList.remove('hidden');
+
+      if (!target || target.monId === state.student.monId) {
+        resEl.innerHTML = `<div class="p-4 rounded-xl bg-red-50 border border-red-200 text-sm text-red-700">Не е пронајден друг студент со тој ЕМБГ или МОН ID. Пробајте со демо ИД копчињата погоре.</div>`;
+        return;
+      }
+
+      const sameGender = target.gender === state.student.gender;
+      if (sameGender) {
+        resEl.innerHTML = `
+          <div class="p-4 rounded-xl bg-emerald-50 border border-emerald-200 space-y-3">
+            <div class="flex items-center justify-between">
+              <div>
+                <div class="font-bold text-slate-900">${target.name} (${target.monId})</div>
+                <div class="text-xs text-slate-600">${target.faculty} • Пол: ${target.gender}</div>
+              </div>
+              <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800">Ист пол • Дозволено</span>
+            </div>
+            <button type="button" id="btn-confirm-direct-rm" class="px-4 py-2 rounded-xl bg-emerald-600 text-white text-sm font-semibold hover:bg-emerald-700 transition">Потврди заедничка соба</button>
+          </div>`;
+        document.getElementById('btn-confirm-direct-rm').addEventListener('click', () => confirmRoom(target, 'Директно поврзување (Ист пол)'));
+      } else {
+        resEl.innerHTML = `
+          <div class="p-4 rounded-xl bg-red-50 border border-red-300 space-y-3">
+            <div class="flex items-start gap-2.5">
+              <i data-lucide="ban" class="w-5 h-5 text-red-600 shrink-0 mt-0.5"></i>
+              <div>
+                <div class="font-bold text-red-900">Забрането мешање по пол: ${target.name} (${target.gender})</div>
+                <div class="text-xs text-red-800 mt-0.5">Во студентска соба може да бидат само студенти од истиот пол, освен ако сте брат/сестра или доставите изјава за взаемна потврда.</div>
+              </div>
+            </div>
+            <label class="flex items-start gap-2.5 p-3 rounded-xl bg-white border border-red-200 cursor-pointer">
+              <input type="checkbox" id="chk-sibling-exception" class="mt-1 rounded border-slate-300" />
+              <span class="text-xs sm:text-sm text-slate-800 font-medium">Потврдувам дека сме <strong>брат/сестра</strong> или доставуваме <strong>Изјава за взаемна потврда од двата студенти</strong></span>
+            </label>
+            <div id="exception-confirm-area" class="hidden space-y-3 pt-1">
+              <div class="p-3.5 rounded-xl bg-white border border-slate-200 space-y-2.5">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <div class="text-xs font-bold text-slate-900">1. Генерирана Изјава за взаемна согласност</div>
+                  <div class="flex gap-2">
+                    <button type="button" id="btn-view-consent-doc" class="px-2.5 py-1 rounded-lg bg-blue-50 border border-blue-200 text-xs font-semibold text-[#0f294a] hover:bg-blue-100">Прегледај изјава</button>
+                    <button type="button" id="btn-download-consent-doc" class="px-2.5 py-1 rounded-lg bg-slate-100 border border-slate-300 text-xs font-semibold text-slate-800 hover:bg-slate-200">Преземи документ</button>
+                  </div>
+                </div>
+                <div class="text-xs text-slate-600">Согласување помеѓу <strong>${state.student.name} (${state.student.monId})</strong> и <strong>${target.name} (${target.monId})</strong> за заедничко сместување во ${DORMS[state.student.dormId].name}.</div>
+              </div>
+              <div class="p-3.5 rounded-xl bg-white border border-slate-200 space-y-2">
+                <div class="text-xs font-bold text-slate-900">2. Прикачете ја потпишаната Изјава за согласност</div>
+                <div class="flex flex-wrap items-center gap-2">
+                  <label class="cursor-pointer px-3 py-1.5 rounded-lg bg-[#0f294a] text-white text-xs font-semibold hover:bg-[#163a66] transition">
+                    <span>Прикачи потпишана изјава</span>
+                    <input type="file" id="inp-upload-mutual-decl" class="hidden" />
+                  </label>
+                  <button type="button" id="btn-demo-mutual-decl" class="px-3 py-1.5 rounded-lg bg-slate-100 border border-slate-300 text-xs font-semibold text-slate-700 hover:bg-slate-200">Демо потпишана изјава</button>
+                  <span id="mutual-decl-status" class="text-xs font-semibold text-amber-700">Не е прикачена изјава</span>
+                </div>
+              </div>
+              <button type="button" id="btn-confirm-exception-rm" disabled class="px-4 py-2 rounded-xl bg-emerald-600 text-white text-sm font-semibold hover:bg-emerald-700 disabled:opacity-45 disabled:cursor-not-allowed transition">Испрати изјава и потврди соба</button>
+            </div>
+          </div>`;
+        lucide.createIcons();
+        let mutualDeclFile = null;
+        const consentText = `ИЗЈАВА ЗА ВЗАЕМНА СОГЛАСНОСТ ЗА СМЕСТУВАЊЕ ВО СТУДЕНТСКИ ДОМ\n\nНие долупотпишаните студенти:\n1. ${state.student.name} (МОН ID: ${state.student.monId}, ЕМБГ: ${state.student.embg})\n2. ${target.name} (МОН ID: ${target.monId}, ЕМБГ: ${target.embg})\n\nИзјавуваме под морална и материјална одговорност дека сме во сродство (брат/сестра) или даваме взаемна согласност за заедничко сместување во иста соба во ${DORMS[state.student.dormId].name}.\n\nДатум: ${new Date().toLocaleDateString('mk-MK')}\nПотпис 1: ____________________   Потпис 2: ____________________`;
+
+        document.getElementById('chk-sibling-exception').addEventListener('change', e => {
+          document.getElementById('exception-confirm-area').classList.toggle('hidden', !e.target.checked);
+        });
+        document.getElementById('btn-view-consent-doc').addEventListener('click', () => {
+          const modal = document.getElementById('doc-preview-modal');
+          document.getElementById('doc-modal-title').textContent = 'Изјава за взаемна согласност';
+          document.getElementById('doc-modal-sub').textContent = 'Генериран образец за печатење и потпис';
+          document.getElementById('doc-modal-body').innerHTML = `<pre class="whitespace-pre-wrap font-sans text-xs sm:text-sm bg-white p-5 rounded-xl border border-slate-300 text-slate-800 leading-relaxed">${consentText}</pre>`;
+          modal.classList.remove('hidden');
+        });
+        document.getElementById('btn-download-consent-doc').addEventListener('click', () => {
+          const blob = new Blob([consentText], { type: 'text/plain;charset=utf-8' });
+          const a = document.createElement('a');
+          a.href = URL.createObjectURL(blob);
+          a.download = `Izjava_Soglasnost_${state.student.monId}_${target.monId}.txt`;
+          a.click();
+        });
+        document.getElementById('inp-upload-mutual-decl').addEventListener('change', e => {
+          const f = e.target.files[0];
+          if (f) {
+            mutualDeclFile = f.name;
+            document.getElementById('mutual-decl-status').textContent = `✓ Прикачено: ${f.name}`;
+            document.getElementById('mutual-decl-status').className = 'text-xs font-semibold text-emerald-700';
+            document.getElementById('btn-confirm-exception-rm').disabled = false;
+          }
+        });
+        document.getElementById('btn-demo-mutual-decl').addEventListener('click', () => {
+          mutualDeclFile = 'Potpisana_Izjava_Soglasnost.pdf';
+          document.getElementById('mutual-decl-status').textContent = `✓ Прикачено: ${mutualDeclFile}`;
+          document.getElementById('mutual-decl-status').className = 'text-xs font-semibold text-emerald-700';
+          document.getElementById('btn-confirm-exception-rm').disabled = false;
+        });
+        document.getElementById('btn-confirm-exception-rm').addEventListener('click', () => confirmRoom(target, `Одобрено со прикачената Изјава за взаемна согласност (${mutualDeclFile})`));
+      }
+    }
+
+    function confirmRoom(roommate, note) {
+      const roomNum = `${Math.floor(1 + Math.random() * 4)}0${Math.floor(1 + Math.random() * 9)}`;
+      state.roomConfirmed = { roommate, roomNum, note };
+      const banner = document.getElementById('room-confirmed-banner');
+      banner.classList.remove('hidden');
+      banner.innerHTML = `
+        <div class="flex items-center gap-2 text-emerald-900 font-extrabold text-base">
+          <i data-lucide="party-popper" class="w-5 h-5"></i>
+          Собата е успешно доделена! (Соба бр. ${roomNum})
+        </div>
+        <div class="text-sm text-emerald-800">
+          <strong>Студент:</strong> ${state.student.name} (${state.student.monId}) &amp; <strong>Цимер:</strong> ${roommate.name} (${roommate.monId})<br>
+          <strong>Дом:</strong> ${DORMS[state.student.dormId].name} • <strong>Статус:</strong> ${note}
+        </div>`;
+      renderStepper();
+      lucide.createIcons();
+    }
+
+    // Event Bindings
+    document.getElementById('nav-home-logo').addEventListener('click', () => setView('home'));
+    document.querySelectorAll('.nav-btn').forEach(b => b.addEventListener('click', () => setView(b.dataset.nav)));
+    document.getElementById('card-choose-chatbot').addEventListener('click', () => setView('chatbot'));
+    document.getElementById('card-choose-vseluvanje').addEventListener('click', () => setView('vseluvanje'));
+    document.getElementById('btn-go-vseluvanje-from-chat').addEventListener('click', () => setView('vseluvanje'));
+
+    document.getElementById('btn-open-models').addEventListener('click', () => document.getElementById('models-modal').classList.remove('hidden'));
+    document.getElementById('btn-close-models').addEventListener('click', () => document.getElementById('models-modal').classList.add('hidden'));
+    document.getElementById('btn-close-doc-modal').addEventListener('click', () => document.getElementById('doc-preview-modal').classList.add('hidden'));
+
+    document.getElementById('chat-form').addEventListener('submit', e => {
+      e.preventDefault();
+      const inp = document.getElementById('chat-input');
+      sendChat(inp.value);
+      inp.value = '';
+    });
+    document.querySelectorAll('.chat-chip').forEach(c => c.addEventListener('click', () => sendChat(c.textContent)));
+
+    document.getElementById('btn-tts-toggle').addEventListener('click', () => {
+      state.ttsEnabled = !state.ttsEnabled;
+      document.getElementById('tts-label').textContent = state.ttsEnabled ? 'OmniVoice: Вкл.' : 'OmniVoice: Искл.';
+    });
+
+    document.getElementById('btn-voice-input').addEventListener('click', () => {
+      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (SR) {
+        try {
+          const rec = new SR();
+          rec.lang = 'mk-MK';
+          rec.onresult = ev => {
+            document.getElementById('chat-input').value = ev.results[0][0].transcript;
+          };
+          rec.start();
+          return;
+        } catch (_) {}
+      }
+      document.getElementById('chat-input').value = 'Кои документи требаат при вселување?';
+    });
+
+    document.querySelectorAll('.step-pill').forEach(b => b.addEventListener('click', () => setStep(Number(b.dataset.step))));
+    document.getElementById('mon-id-form').addEventListener('submit', e => {
+      e.preventDefault();
+      loadStudentById(document.getElementById('mon-id-input').value);
+    });
+    document.querySelectorAll('.demo-id-btn').forEach(b => b.addEventListener('click', () => {
+      document.getElementById('mon-id-input').value = b.dataset.demoId;
+      loadStudentById(b.dataset.demoId);
+    }));
+    document.getElementById('btn-to-step-2').addEventListener('click', () => setStep(2));
+
+    document.getElementById('payment-form').addEventListener('submit', e => {
+      e.preventDefault();
+      state.paid = true;
+      state.docs['pp50'] = 'Автоматски генерирани 3x ПП50 уплатници (AI Верификувано)';
+      document.getElementById('payment-success-box').classList.remove('hidden');
+      renderDocsChecklist();
+      renderStepper();
+    });
+    document.getElementById('btn-to-step-3').addEventListener('click', () => setStep(3));
+
+    document.getElementById('btn-demo-complete-docs').addEventListener('click', () => {
+      getRequiredDocsList().forEach(i => { state.docs[i.key] = `Верификуван документ (${i.key}.pdf)`; });
+      renderDocsChecklist();
+    });
+    document.getElementById('btn-demo-incomplete-docs').addEventListener('click', () => {
+      state.docs = { pp50: 'Автоматски генерирани 3x ПП50 уплатници', lk: 'lichna_karta.jpg' };
+      renderDocsChecklist();
+    });
+    document.getElementById('btn-preview-docs').addEventListener('click', openDocsReviewPanel);
+    document.getElementById('chk-applicant-verified').addEventListener('change', e => {
+      document.getElementById('btn-submit-docs-to-dorm').disabled = !e.target.checked;
+    });
+    document.getElementById('btn-submit-docs-to-dorm').addEventListener('click', submitDocsToDorm);
+    document.querySelectorAll('.admin-filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        adminFilter = btn.dataset.filter;
+        document.querySelectorAll('.admin-filter-btn').forEach(b => {
+          b.className = `admin-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold ${b === btn ? 'bg-[#0f294a] text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'}`;
+        });
+        renderAdminPanel();
+      });
+    });
+    document.getElementById('btn-to-step-4').addEventListener('click', () => setStep(4));
+
+    document.getElementById('tab-have-roommate').addEventListener('click', () => {
+      state.roommateMode = 'have';
+      document.getElementById('panel-have-roommate').classList.remove('hidden');
+      document.getElementById('panel-find-roommate').classList.add('hidden');
+      document.getElementById('tab-have-roommate').className = 'p-4 rounded-xl border-2 border-[#0f294a] bg-blue-50/50 text-left transition';
+      document.getElementById('tab-find-roommate').className = 'p-4 rounded-xl border-2 border-slate-200 bg-white hover:border-slate-300 text-left transition';
+    });
+    document.getElementById('tab-find-roommate').addEventListener('click', () => {
+      state.roommateMode = 'find';
+      document.getElementById('panel-find-roommate').classList.remove('hidden');
+      document.getElementById('panel-have-roommate').classList.add('hidden');
+      document.getElementById('tab-find-roommate').className = 'p-4 rounded-xl border-2 border-emerald-600 bg-emerald-50/50 text-left transition';
+      document.getElementById('tab-have-roommate').className = 'p-4 rounded-xl border-2 border-slate-200 bg-white hover:border-slate-300 text-left transition';
+    });
+
+    document.getElementById('have-roommate-form').addEventListener('submit', e => {
+      e.preventDefault();
+      checkSpecificRoommate(document.getElementById('roommate-id-input').value);
+    });
+    document.querySelectorAll('.demo-rm-btn').forEach(b => b.addEventListener('click', () => {
+      document.getElementById('roommate-id-input').value = b.dataset.demoRm;
+      checkSpecificRoommate(b.dataset.demoRm);
+    }));
+
+    document.getElementById('questionnaire-form').addEventListener('submit', e => {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const userVec = QUESTIONS.map(q => Number(fd.get(q.id)));
+      const candidates = Object.values(STUDENTS)
+        .filter(s => s.monId !== state.student.monId && s.gender === state.student.gender)
+        .map(s => ({ ...s, score: cosineSim(userVec, s.vector) }))
+        .sort((a, b) => b.score - a.score);
+
+      const container = document.getElementById('ai-matches-container');
+      container.classList.remove('hidden');
+      const best = candidates[0];
+      container.innerHTML = `<div class="text-xs font-bold text-slate-500 uppercase tracking-wider">Најкомпатибилни цимери од истиот пол (${state.student.gender}) преку Qwen3 Embedding 0.6B — AI автоматски го избра најдоброто совпаѓање:</div>` +
+        candidates.map((c, idx) => `
+          <div class="p-4 rounded-xl border ${idx === 0 ? 'border-2 border-emerald-500 bg-emerald-50/50' : 'border-slate-200 bg-slate-50'} flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <div class="font-bold text-slate-900 flex flex-wrap items-center gap-2">
+                <span>${c.name}</span>
+                <span class="text-xs font-mono text-slate-500">(${c.monId})</span>
+                ${idx === 0 ? '<span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-600 text-white">AI Автоматски избран</span>' : ''}
+              </div>
+              <div class="text-xs text-slate-600">${c.faculty} • ${DORMS[c.dormId].name}</div>
+            </div>
+            <div class="flex items-center gap-3">
+              <span class="px-3 py-1 rounded-full text-xs font-extrabold bg-emerald-100 text-emerald-800">${c.score}% компатибилност</span>
+              <button type="button" data-pick-rm="${c.monId}" class="pick-ai-rm px-3.5 py-2 rounded-xl bg-[#0f294a] text-white text-xs font-semibold hover:bg-[#163a66] transition">${idx === 0 ? 'Избран' : 'Промени'}</button>
+            </div>
+          </div>
+        `).join('');
+
+      if (best) {
+        confirmRoom(best, `AI автоматски избор со највисока компатибилност (${best.score}% • Ист пол)`);
+      }
+
+      document.querySelectorAll('.pick-ai-rm').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const rm = STUDENTS[btn.dataset.pickRm];
+          confirmRoom(rm, `AI компатибилност (${cosineSim(userVec, rm.vector)}% • Ист пол)`);
+        });
+      });
+    });
+
+    // Populate UJP register_firms select & Admin firms table
+    const firmSelect = document.getElementById('firm-select');
+    REGISTER_FIRMS.forEach(f => {
+      const opt = document.createElement('option');
+      opt.value = f.edb;
+      opt.textContent = `${f.name} (${f.legal_form}, ${f.municipality_name}) • ЕДБ: ${f.edb}`;
+      firmSelect.appendChild(opt);
+    });
+    document.getElementById('btn-verify-firm').addEventListener('click', () => {
+      const firm = REGISTER_FIRMS.find(f => f.edb === firmSelect.value);
+      const box = document.getElementById('firm-preview-box');
+      if (!firm) { box.classList.add('hidden'); return; }
+      box.classList.remove('hidden');
+      box.innerHTML = `
+        <div class="font-bold text-slate-900">${firm.legal_name}</div>
+        <div class="text-slate-600">ЕДБ: <span class="font-mono">${firm.edb}</span> • ЕМБС: <span class="font-mono">${firm.embs}</span> • Адреса: ${firm.address}, ${firm.municipality_name} (${firm.region})</div>
+        <div class="text-emerald-700 font-semibold">Статус: ${firm.status} • Вработени: ${firm.employees} • ${firm.vat_registered ? 'ДДВ обврзник (' + firm.vat_number + ')' : 'Не е ДДВ обврзник'}</div>
+      `;
+      state.docs['ujp_firm'] = `УЈП Потврда: ${firm.name} (ЕДБ ${firm.edb})`;
+    });
+    document.getElementById('admin-firms-body').innerHTML = REGISTER_FIRMS.map(f => `
+      <tr class="hover:bg-slate-50">
+        <td class="p-3"><div class="font-bold text-slate-900">${f.name}</div><div class="text-[11px] text-slate-500">${f.legal_name}</div></td>
+        <td class="p-3 font-mono">${f.edb}<br><span class="text-slate-500">ЕМБС: ${f.embs}</span></td>
+        <td class="p-3">${f.municipality_name}<br><span class="text-slate-500">${f.region}</span></td>
+        <td class="p-3">${f.legal_form} • ${f.employees} вработени</td>
+        <td class="p-3"><span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-semibold">${f.status}</span><div class="text-[11px] text-slate-500 mt-1">${f.vat_registered ? f.vat_number : 'Без ДДВ'}</div></td>
+      </tr>
+    `).join('');
+
+    // Init
+    appendChatMsg('bot', 'Здраво! Јас сум вашиот <strong>МОН AI асистент</strong> (<em>Qwen4 35B A3B</em>). Слободно прашајте ме за потребните документи при вселување, 3-те уплатници (ПП50), домовите за 2026/2027 или правилата за цимер.');
+    renderQuestions();
+    lucide.createIcons();
+  </script>
+</body>
+</html>
